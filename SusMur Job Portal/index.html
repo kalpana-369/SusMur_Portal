@@ -1,0 +1,193 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SusMur Technologies â€“ Admin Portal Login</title>
+    <meta name="description" content="SusMur Technologies Admin Portal â€” Secure login for recruiters and HR professionals to manage job listings, candidates, and applications.">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Custom Style System -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="login-container">
+
+        <!-- ===== LEFT BRAND PANEL ===== -->
+        <aside class="login-brand-panel">
+            <!-- Floating glow orbs -->
+            <div class="login-orb login-orb-1"></div>
+            <div class="login-orb login-orb-2"></div>
+            <div class="login-orb login-orb-3"></div>
+
+            <!-- Logo with animated ring -->
+            <div class="brand-logo-wrap">
+                <div class="brand-logo-ring">
+                    <div class="brand-logo-halo"></div>
+                    <img src="assets/logo.jpeg" alt="SusMur Logo" class="login-logo">
+                </div>
+            </div>
+
+            <!-- Brand name & tagline -->
+            <div class="brand-panel-title">
+                <h1>SusMur</h1>
+                <p>Crafting Tomorrow's Technology</p>
+            </div>
+
+            <!-- Feature highlights -->
+            <div class="brand-features">
+                <div class="brand-feature-item">
+                    <div class="brand-feature-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="brand-feature-text">
+                        <strong>Manage Job Listings</strong>
+                        <span>Post & track openings effortlessly</span>
+                    </div>
+                </div>
+                <div class="brand-feature-item">
+                    <div class="brand-feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="brand-feature-text">
+                        <strong>Candidate Pipeline</strong>
+                        <span>Review & shortlist top talent</span>
+                    </div>
+                </div>
+                <div class="brand-feature-item">
+                    <div class="brand-feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="brand-feature-text">
+                        <strong>Analytics Dashboard</strong>
+                        <span>Real-time hiring insights</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ===== RIGHT FORM PANEL ===== -->
+        <section class="login-form-panel">
+            <main class="login-card" id="admin-login-card">
+
+                <!-- Portal badge -->
+                <div class="login-portal-badge">
+                    <span class="dot"></span>
+                    Admin Portal
+                </div>
+
+                <h2>Welcome Back</h2>
+                <p>Sign in to manage your recruitment dashboard</p>
+
+                <form id="login-form" novalidate>
+                    <div class="form-group">
+                        <label for="email-input"><i class="fas fa-envelope" style="margin-right:6px;color:var(--accent);opacity:0.7;font-size:0.8rem;"></i>Email Address</label>
+                        <input 
+                            type="email" 
+                            id="email-input" 
+                            class="form-control" 
+                            placeholder="e.g. susmurhr@gmail.com"
+                            required
+                            autocomplete="email"
+                        >
+                        <div id="email-error" class="error-message">Please enter a valid email address.</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password-input"><i class="fas fa-lock" style="margin-right:6px;color:var(--accent);opacity:0.7;font-size:0.8rem;"></i>Password</label>
+                        <input 
+                            type="password" 
+                            id="password-input" 
+                            class="form-control" 
+                            placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+                            required
+                            autocomplete="current-password"
+                        >
+                        <div id="password-error" class="error-message">Password must be at least 6 characters.</div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="admin-login-btn" style="width:100%;margin-top:0.75rem;height:50px;border-radius:12px;font-size:1rem;font-weight:600;letter-spacing:0.5px;">
+                        <i class="fas fa-shield-halved"></i> Access Dashboard
+                    </button>
+                </form>
+
+                <div class="demo-credentials">
+                    <strong style="color:var(--accent-light);display:block;margin-bottom:4px;"><i class="fas fa-key" style="margin-right:5px;"></i>Demo Credentials</strong>
+                    Email: <code>susmurhr@gmail.com</code><br>
+                    Password: <code>Password@123</code>
+                </div>
+
+                <div style="margin-top:1.5rem;font-size:0.8rem;border-top:1px solid rgba(212,175,55,0.12);padding-top:1rem;color:rgba(162,157,176,0.7);">
+                    Looking for jobs? 
+                    <a href="user_login.html" style="color:var(--accent);text-decoration:none;font-weight:600;margin-left:4px;">Candidate Portal â†’</a>
+                </div>
+            </main>
+        </section>
+    </div>
+
+    <!-- App Script -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const form = document.getElementById("login-form");
+            const card = document.getElementById("admin-login-card");
+            
+            const emailInput = document.getElementById("email-input");
+            const passwordInput = document.getElementById("password-input");
+            
+            const emailError = document.getElementById("email-error");
+            const passwordError = document.getElementById("password-error");
+            
+            form.addEventListener("submit", (e) => {
+                e.preventDefault();
+                
+                // Reset states
+                let isValid = true;
+                emailInput.classList.remove("error");
+                passwordInput.classList.remove("error");
+                emailError.style.display = "none";
+                passwordError.style.display = "none";
+                card.classList.remove("shake");
+                
+                // Validate Email
+                const emailVal = emailInput.value.trim();
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailVal || !emailRegex.test(emailVal)) {
+                    emailInput.classList.add("error");
+                    emailError.textContent = emailVal ? "Please enter a valid email address structure." : "Email cannot be empty.";
+                    emailError.style.display = "block";
+                    isValid = false;
+                }
+                
+                // Validate Password
+                const passwordVal = passwordInput.value.trim();
+                if (!passwordVal || passwordVal.length < 6) {
+                    passwordInput.classList.add("error");
+                    passwordError.textContent = passwordVal ? "Password must be at least 6 characters long." : "Password cannot be empty.";
+                    passwordError.style.display = "block";
+                    isValid = false;
+                }
+                
+                // If invalid client checks, apply animations
+                if (!isValid) {
+                    void card.offsetWidth;
+                    card.classList.add("shake");
+                    showToast("Form validation failed. Please check inputs.", "danger");
+                    return;
+                }
+                
+                // Perform auth logic
+                loginUser(emailVal, passwordVal);
+            });
+        });
+    </script>
+</body>
+</html>
+
+

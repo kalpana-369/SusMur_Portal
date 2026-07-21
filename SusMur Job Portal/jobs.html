@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Jobs - SusMur Job Portal</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style System -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="app-wrapper">
+        <!-- Sidebar dynamically injected by js/app.js -->
+        
+        <main class="main-content">
+            <!-- Page Header -->
+            <header class="page-header">
+                <div class="page-title">
+                    <h2>Manage Job Openings</h2>
+                    <p>Configure, edit, and post corporate vacancies.</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-accent" id="open-add-modal-btn">
+                        <i class="fas fa-plus"></i> Post a Job
+                    </button>
+                </div>
+            </header>
+
+            <!-- Filter Bar -->
+            <section class="filter-bar glass">
+                <div class="form-group" style="margin-bottom: 0;">
+                    <input type="text" id="filter-search" class="form-control" placeholder="Search title or company...">
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <select id="filter-location" class="form-control">
+                        <option value="">All Locations</option>
+                        <option value="bengaluru">Bengaluru</option>
+                        <option value="hyderabad">Hyderabad</option>
+                        <option value="remote">Remote</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <select id="filter-type" class="form-control">
+                        <option value="">All Job Types</option>
+                        <option value="full-time">Full-time</option>
+                        <option value="contract">Contract</option>
+                        <option value="remote">Remote Type</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <select id="filter-experience" class="form-control">
+                        <option value="">All Experience</option>
+                        <option value="0">Fresher (0 years)</option>
+                        <option value="1">Entry-level (1+ years)</option>
+                        <option value="2">Mid-level (2+ years)</option>
+                        <option value="3">Senior-level (3+ years)</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Jobs Listing Grid -->
+            <section class="jobs-grid" id="jobs-cards-container">
+                <!-- Dynamic Job Cards Injected here -->
+            </section>
+        </main>
+    </div>
+
+    <!-- Job Modals (Add / Edit) -->
+    <div class="modal-overlay" id="job-modal">
+        <div class="modal-container">
+            <header class="modal-header">
+                <h3 id="modal-title">Post a New Job</h3>
+                <button class="modal-close" id="close-modal-btn">&times;</button>
+            </header>
+            <form id="job-form" novalidate>
+                <input type="hidden" id="job-id">
+                <div class="modal-body">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="job-title-input">Job Title *</label>
+                            <input type="text" id="job-title-input" class="form-control" placeholder="e.g. Frontend Developer" required>
+                            <div class="error-message" id="err-title">Job Title is required.</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="job-company-input">Company Name *</label>
+                            <input type="text" id="job-company-input" class="form-control" placeholder="e.g. SusMur Technologies" required>
+                            <div class="error-message" id="err-company">Company name is required.</div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="job-location-input">Location *</label>
+                            <input type="text" id="job-location-input" class="form-control" placeholder="e.g. Bengaluru, India" required>
+                            <div class="error-message" id="err-location">Location is required.</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="job-type-input">Employment Type *</label>
+                            <select id="job-type-input" class="form-control" required>
+                                <option value="Full-time">Full-time</option>
+                                <option value="Part-time">Part-time</option>
+                                <option value="Contract">Contract</option>
+                                <option value="Remote">Remote</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="job-experience-input">Experience Required (Years) *</label>
+                            <input type="number" id="job-experience-input" class="form-control" placeholder="e.g. 2" min="0" required>
+                            <div class="error-message" id="err-experience">Please specify valid experience (0+).</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="job-salary-input">Salary Range / Budget *</label>
+                            <input type="text" id="job-salary-input" class="form-control" placeholder="e.g. â‚¹8 - 12 LPA" required>
+                            <div class="error-message" id="err-salary">Salary range is required.</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="job-skills-input">Skills Required (Comma separated) *</label>
+                        <input type="text" id="job-skills-input" class="form-control" placeholder="e.g. JavaScript, React, CSS3" required>
+                        <div class="error-message" id="err-skills">Skills are required.</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="job-desc-input">Job Description *</label>
+                        <textarea id="job-desc-input" class="form-control" rows="4" placeholder="Briefly describe the key role responsibilities and qualifications..." required></textarea>
+                        <div class="error-message" id="err-desc">Description is required.</div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="job-status-input">Status</label>
+                            <select id="job-status-input" class="form-control">
+                                <option value="Active">Active</option>
+                                <option value="Filled">Filled</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <footer class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancel-modal-btn">Cancel</button>
+                    <button type="submit" class="btn btn-accent" id="submit-job-btn">Post Vacancy</button>
+                </footer>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Delete Confirm Modal -->
+    <div class="modal-overlay" id="delete-modal">
+        <div class="modal-container" style="max-width: 400px; text-align: center;">
+            <header class="modal-header" style="border-bottom: none; justify-content: center; padding-top: 2rem;">
+                <div style="font-size: 3rem; color: var(--danger);"><i class="fas fa-exclamation-triangle"></i></div>
+            </header>
+            <div class="modal-body" style="padding: 1rem 2rem 2rem 2rem;">
+                <h3 style="margin-bottom: 0.5rem; font-weight: 700;">Are you sure?</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Do you really want to delete this job vacancy? This action cannot be undone.</p>
+            </div>
+            <footer class="modal-footer" style="border-top: none; justify-content: center; gap: 1rem; padding-bottom: 2rem;">
+                <button type="button" class="btn btn-secondary" id="confirm-cancel-btn" style="min-width: 100px;">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirm-delete-btn" style="min-width: 100px;">Delete</button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- App Script -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        let deleteTargetId = null;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            // Modals references
+            const jobModal = document.getElementById("job-modal");
+            const deleteModal = document.getElementById("delete-modal");
+            const jobForm = document.getElementById("job-form");
+            
+            // Buttons
+            const openAddBtn = document.getElementById("open-add-modal-btn");
+            const closeModalBtn = document.getElementById("close-modal-btn");
+            const cancelModalBtn = document.getElementById("cancel-modal-btn");
+            
+            const confirmCancelBtn = document.getElementById("confirm-cancel-btn");
+            const confirmDeleteBtn = document.getElementById("confirm-delete-btn");
+
+            // Filter Inputs
+            const searchFilter = document.getElementById("filter-search");
+            const locationFilter = document.getElementById("filter-location");
+            const typeFilter = document.getElementById("filter-type");
+            const expFilter = document.getElementById("filter-experience");
+
+            // Render on load
+            renderJobsGrid();
+
+            window.addEventListener("dataSynced", () => {
+                renderJobsGrid();
+            });
+
+            // Check if URL query asks to open modal (redirected from dashboard quick actions)
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get("openModal") === "true") {
+                openAddJobModal();
+            }
+
+            // Open Add Modal
+            openAddBtn.addEventListener("click", () => {
+                openAddJobModal();
+            });
+
+            // Close Modal actions
+            const closeFormModal = () => {
+                jobModal.classList.remove("active");
+                jobForm.reset();
+                document.getElementById("job-id").value = "";
+                // Reset errors
+                document.querySelectorAll(".error-message").forEach(el => el.style.display = "none");
+                document.querySelectorAll(".form-control").forEach(el => el.classList.remove("error"));
+            };
+
+            closeModalBtn.addEventListener("click", closeFormModal);
+            cancelModalBtn.addEventListener("click", closeFormModal);
+            
+            // Close delete modal
+            confirmCancelBtn.addEventListener("click", () => {
+                deleteModal.classList.remove("active");
+                deleteTargetId = null;
+            });
+
+            // Form Submit (Add / Edit)
+            jobForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+                
+                // Form field values
+                const idVal = document.getElementById("job-id").value;
+                const titleVal = document.getElementById("job-title-input").value.trim();
+                const companyVal = document.getElementById("job-company-input").value.trim();
+                const locationVal = document.getElementById("job-location-input").value.trim();
+                const typeVal = document.getElementById("job-type-input").value;
+                const expVal = document.getElementById("job-experience-input").value;
+                const salaryVal = document.getElementById("job-salary-input").value.trim();
+                const skillsVal = document.getElementById("job-skills-input").value.trim();
+                const descVal = document.getElementById("job-desc-input").value.trim();
+                const statusVal = document.getElementById("job-status-input").value;
+
+                // Validation
+                let isValid = true;
+                
+                // Title
+                if (!titleVal) {
+                    showInputError("job-title-input", "err-title");
+                    isValid = false;
+                } else {
+                    hideInputError("job-title-input", "err-title");
+                }
+
+                // Company
+                if (!companyVal) {
+                    showInputError("job-company-input", "err-company");
+                    isValid = false;
+                } else {
+                    hideInputError("job-company-input", "err-company");
+                }
+
+                // Location
+                if (!locationVal) {
+                    showInputError("job-location-input", "err-location");
+                    isValid = false;
+                } else {
+                    hideInputError("job-location-input", "err-location");
+                }
+
+                // Experience
+                if (expVal === "" || parseInt(expVal) < 0) {
+                    showInputError("job-experience-input", "err-experience");
+                    isValid = false;
+                } else {
+                    hideInputError("job-experience-input", "err-experience");
+                }
+
+                // Salary
+                if (!salaryVal) {
+                    showInputError("job-salary-input", "err-salary");
+                    isValid = false;
+                } else {
+                    hideInputError("job-salary-input", "err-salary");
+                }
+
+                // Skills
+                if (!skillsVal) {
+                    showInputError("job-skills-input", "err-skills");
+                    isValid = false;
+                } else {
+                    hideInputError("job-skills-input", "err-skills");
+                }
+
+                // Description
+                if (!descVal) {
+                    showInputError("job-desc-input", "err-desc");
+                    isValid = false;
+                } else {
+                    hideInputError("job-desc-input", "err-desc");
+                }
+
+                if (!isValid) {
+                    showToast("Please fill all required fields correctly.", "danger");
+                    return;
+                }
+
+                // Call JS App Operations
+                const jobPayload = {
+                    title: titleVal,
+                    company: companyVal,
+                    location: locationVal,
+                    type: typeVal,
+                    experience: expVal,
+                    salary: salaryVal,
+                    skills: skillsVal,
+                    desc: descVal,
+                    status: statusVal
+                };
+
+                if (idVal) {
+                    jobPayload.id = idVal;
+                }
+
+                if (saveJob(jobPayload)) {
+                    closeFormModal();
+                    renderJobsGrid();
+                }
+            });
+
+            // Delete Confirm Trigger
+            confirmDeleteBtn.addEventListener("click", () => {
+                if (deleteTargetId) {
+                    if (deleteJob(deleteTargetId)) {
+                        deleteModal.classList.remove("active");
+                        deleteTargetId = null;
+                        renderJobsGrid();
+                    }
+                }
+            });
+
+            // Filter Event Listeners for search & filters
+            [searchFilter, locationFilter, typeFilter, expFilter].forEach(input => {
+                input.addEventListener("input", renderJobsGrid);
+                input.addEventListener("change", renderJobsGrid);
+            });
+        });
+
+        // Error rendering helper functions
+        function showInputError(inputId, errorId) {
+            const input = document.getElementById(inputId);
+            const errEl = document.getElementById(errorId);
+            if (input) input.classList.add("error");
+            if (errEl) errEl.style.display = "block";
+        }
+
+        function hideInputError(inputId, errorId) {
+            const input = document.getElementById(inputId);
+            const errEl = document.getElementById(errorId);
+            if (input) input.classList.remove("error");
+            if (errEl) errEl.style.display = "none";
+        }
+
+        // Add Modal Open Prep
+        function openAddJobModal() {
+            document.getElementById("modal-title").textContent = "Post a New Job";
+            document.getElementById("submit-job-btn").textContent = "Post Vacancy";
+            document.getElementById("job-id").value = "";
+            document.getElementById("job-modal").classList.add("active");
+        }
+
+        // Render Jobs Cards Grid
+        function renderJobsGrid() {
+            const jobs = getJobs();
+            const container = document.getElementById("jobs-cards-container");
+            if (!container) return;
+
+            // Get filter values
+            const searchQuery = document.getElementById("filter-search").value.toLowerCase();
+            const locQuery = document.getElementById("filter-location").value;
+            const typeQuery = document.getElementById("filter-type").value;
+            const expQuery = document.getElementById("filter-experience").value;
+
+            // Filter computation
+            const filteredJobs = jobs.filter(job => {
+                const matchesSearch = job.title.toLowerCase().includes(searchQuery) || 
+                                      job.company.toLowerCase().includes(searchQuery);
+                
+                let matchesLoc = true;
+                if (locQuery) {
+                    matchesLoc = job.location.toLowerCase().includes(locQuery);
+                }
+
+                let matchesType = true;
+                if (typeQuery) {
+                    matchesType = job.type.toLowerCase() === typeQuery;
+                }
+
+                let matchesExp = true;
+                if (expQuery !== "") {
+                    // Match minimum experience needed
+                    matchesExp = parseInt(job.experience) >= parseInt(expQuery);
+                }
+
+                return matchesSearch && matchesLoc && matchesType && matchesExp;
+            });
+
+            if (filteredJobs.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 4rem 0;">
+                        <i class="fas fa-folder-open" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                        <p>No job vacancies matched your filter selection.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filteredJobs.map(job => {
+                const initials = job.company ? job.company.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase() : "SM";
+                const skillsArr = job.skills.split(",").map(s => s.trim()).filter(s => s);
+                const isFilled = job.status === "Filled";
+                const statusBadge = isFilled ? '<span class="badge badge-danger">Filled</span>' : '<span class="badge badge-success">Active</span>';
+                
+                return `
+                    <article class="job-card glass">
+                        <div>
+                            <div class="job-card-header">
+                                <div>
+                                    <h3 class="job-card-title">${job.title}</h3>
+                                    <span class="job-card-company">${job.company}</span>
+                                </div>
+                                ${statusBadge}
+                            </div>
+                            
+                            <div class="job-card-meta">
+                                <span><i class="fas fa-map-marker-alt"></i> ${job.location}</span>
+                                <span><i class="fas fa-clock"></i> ${job.type}</span>
+                                <span><i class="fas fa-graduation-cap"></i> ${job.experience} yrs exp</span>
+                                <span><i class="fas fa-wallet"></i> ${job.salary}</span>
+                            </div>
+                            
+                            <p class="job-card-desc">${job.desc}</p>
+                            
+                            <div class="job-card-skills">
+                                ${skillsArr.map(sk => `<span class="skill-tag">${sk}</span>`).join("")}
+                            </div>
+                        </div>
+
+                        <div class="job-card-actions">
+                            <button class="btn btn-secondary" onclick="openEditJobModal('${job.id}')" title="Edit Job Posting">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="btn btn-danger" onclick="triggerDeleteJob('${job.id}')" title="Delete Job Posting">
+                                <i class="fas fa-trash-alt"></i> Delete
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        // Edit Modal Prep
+        window.openEditJobModal = function(id) {
+            const jobs = getJobs();
+            const job = jobs.find(j => j.id === id);
+            if (!job) return;
+
+            // Load data into forms
+            document.getElementById("job-id").value = job.id;
+            document.getElementById("job-title-input").value = job.title;
+            document.getElementById("job-company-input").value = job.company;
+            document.getElementById("job-location-input").value = job.location;
+            document.getElementById("job-type-input").value = job.type;
+            document.getElementById("job-experience-input").value = job.experience;
+            document.getElementById("job-salary-input").value = job.salary;
+            document.getElementById("job-skills-input").value = job.skills;
+            document.getElementById("job-desc-input").value = job.desc;
+            document.getElementById("job-status-input").value = job.status || "Active";
+
+            document.getElementById("modal-title").textContent = "Edit Job Details";
+            document.getElementById("submit-job-btn").textContent = "Update Vacancy";
+            document.getElementById("job-modal").classList.add("active");
+        };
+
+        // Trigger Delete
+        window.triggerDeleteJob = function(id) {
+            deleteTargetId = id;
+            document.getElementById("delete-modal").classList.add("active");
+        };
+    </script>
+</body>
+</html>
+
+

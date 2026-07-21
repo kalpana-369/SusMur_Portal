@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SusMur Job Portal â€“ Candidate Login</title>
+    <meta name="description" content="SusMur Candidate Portal â€” Sign in to discover jobs, track your applications, and build your career with SusMur Technologies.">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Custom Style System -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* Candidate-specific overrides: gold accent on brand panel for differentiation */
+        .candidate-login .login-brand-panel {
+            background: linear-gradient(145deg, #0d1a1f 0%, #0f2535 35%, #142e44 65%, #1a3a55 100%);
+        }
+        .candidate-login .login-brand-panel::after {
+            background: linear-gradient(90deg, transparent, #d4af37, #f5d061, #d4af37, transparent);
+        }
+        .candidate-login .login-orb-1 {
+            background: rgba(212, 175, 55, 0.15);
+        }
+        .candidate-login .login-orb-2 {
+            background: rgba(26, 58, 85, 0.7);
+        }
+        .candidate-login .brand-logo-ring::after {
+            background: #0f2535;
+        }
+        .candidate-login .brand-logo-halo {
+            background: radial-gradient(circle, rgba(212,175,55,0.2) 0%, transparent 70%);
+        }
+        .candidate-login .login-form-panel {
+            background: linear-gradient(160deg, #070c10 0%, #0b1520 55%, #0f1c2e 100%);
+        }
+        .candidate-login .login-form-panel::before {
+            background: radial-gradient(circle, rgba(20,46,68,0.4) 0%, transparent 70%);
+        }
+        .candidate-login .login-card {
+            border-color: rgba(212,175,55,0.15);
+        }
+        .candidate-login .form-control {
+            background-color: rgba(10, 22, 38, 0.7);
+            border-color: rgba(212,175,55,0.12);
+        }
+        .candidate-login .form-control:focus {
+            border-color: var(--accent);
+            background-color: rgba(15, 30, 50, 0.9);
+        }
+    </style>
+</head>
+<body class="candidate-login">
+
+    <div class="login-container">
+
+        <!-- ===== LEFT BRAND PANEL ===== -->
+        <aside class="login-brand-panel">
+            <!-- Floating glow orbs -->
+            <div class="login-orb login-orb-1"></div>
+            <div class="login-orb login-orb-2"></div>
+            <div class="login-orb login-orb-3"></div>
+
+            <!-- Logo with animated ring -->
+            <div class="brand-logo-wrap">
+                <div class="brand-logo-ring">
+                    <div class="brand-logo-halo"></div>
+                    <img src="assets/logo.jpeg" alt="SusMur Logo" class="login-logo">
+                </div>
+            </div>
+
+            <!-- Brand name & tagline -->
+            <div class="brand-panel-title">
+                <h1>SusMur</h1>
+                <p>Crafting Tomorrow's Technology</p>
+            </div>
+
+            <!-- Feature highlights -->
+            <div class="brand-features">
+                <div class="brand-feature-item">
+                    <div class="brand-feature-icon">
+                        <i class="fas fa-magnifying-glass"></i>
+                    </div>
+                    <div class="brand-feature-text">
+                        <strong>Discover Opportunities</strong>
+                        <span>Browse curated tech job listings</span>
+                    </div>
+                </div>
+                <div class="brand-feature-item">
+                    <div class="brand-feature-icon">
+                        <i class="fas fa-paper-plane"></i>
+                    </div>
+                    <div class="brand-feature-text">
+                        <strong>One-Click Apply</strong>
+                        <span>Submit applications in seconds</span>
+                    </div>
+                </div>
+                <div class="brand-feature-item">
+                    <div class="brand-feature-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="brand-feature-text">
+                        <strong>Track Progress</strong>
+                        <span>Follow every application live</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ===== RIGHT FORM PANEL ===== -->
+        <section class="login-form-panel">
+            <main class="login-card" id="user-login-card">
+
+                <!-- Portal badge -->
+                <div class="login-portal-badge">
+                    <span class="dot"></span>
+                    Candidate Portal
+                </div>
+
+                <h2>Find Your Next Role</h2>
+                <p>Sign in to explore opportunities crafted for you</p>
+
+                <form id="user-login-form" novalidate>
+                    <div class="form-group">
+                        <label for="email-input"><i class="fas fa-envelope" style="margin-right:6px;color:var(--accent);opacity:0.7;font-size:0.8rem;"></i>Email Address</label>
+                        <input 
+                            type="email" 
+                            id="email-input" 
+                            class="form-control" 
+                            placeholder="e.g. rajesh@naukri.com"
+                            required
+                            autocomplete="email"
+                        >
+                        <div id="email-error" class="error-message">Please enter a valid email address.</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password-input"><i class="fas fa-lock" style="margin-right:6px;color:var(--accent);opacity:0.7;font-size:0.8rem;"></i>Password</label>
+                        <input 
+                            type="password" 
+                            id="password-input" 
+                            class="form-control" 
+                            placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+                            required
+                            autocomplete="current-password"
+                        >
+                        <div id="password-error" class="error-message">Password must be at least 6 characters.</div>
+                    </div>
+
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin:0.5rem 0 1rem;font-size:0.8rem;">
+                        <a href="user_forgot.html" style="color:var(--accent);text-decoration:none;font-weight:500;opacity:0.85;transition:opacity 0.2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.85">Forgot Password?</a>
+                        <a href="user_register.html" style="color:var(--accent);text-decoration:none;font-weight:500;opacity:0.85;transition:opacity 0.2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.85">Create Account â†’</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="candidate-login-btn" style="width:100%;margin-top:0.25rem;height:50px;border-radius:12px;font-size:1rem;font-weight:600;letter-spacing:0.5px;">
+                        <i class="fas fa-sign-in-alt"></i> Login to Portal
+                    </button>
+                </form>
+
+                <!-- Quick login demo selector -->
+                <div class="account-selector-row">
+                    <label for="preseeded-accounts"><i class="fas fa-bolt" style="color:var(--accent);margin-right:4px;font-size:0.75rem;"></i>Quick Login (Demo Users):</label>
+                    <select id="preseeded-accounts" class="account-selector-select">
+                        <option value="" disabled selected>-- Select a demo account --</option>
+                        <option value="rajesh@naukri.com|password123">Rajesh Kumar (React Developer â€“ 2 yrs)</option>
+                        <option value="priya@naukri.com|password123">Priya Sharma (NodeJS Backend â€“ 3 yrs)</option>
+                        <option value="amit@naukri.com|password123">Amit Patel (Python AI â€“ 1 yr)</option>
+                        <option value="sneha@naukri.com|password123">Sneha Reddy (UI/UX Designer â€“ 2 yrs)</option>
+                        <option value="vikram@naukri.com|password123">Vikram Malhotra (QA Automation â€“ 4 yrs)</option>
+                        <option value="pooja@naukri.com|password123">Pooja Nair (Python AI/ML â€“ 0 yrs)</option>
+                        <option value="john@naukri.com|password123">John Doe (DevOps Engineer â€“ 5 yrs)</option>
+                        <option value="jane@naukri.com|password123">Jane Smith (Project Manager â€“ 6 yrs)</option>
+                        <option value="karan@naukri.com|password123">Karan Malhotra (Full Stack Dev â€“ 3 yrs)</option>
+                        <option value="meera@naukri.com|password123">Meera Sen (Data Analyst â€“ 2 yrs)</option>
+                    </select>
+                </div>
+
+                <div style="margin-top:1.5rem;font-size:0.8rem;border-top:1px solid rgba(212,175,55,0.12);padding-top:1rem;color:rgba(162,157,176,0.7);">
+                    Are you a recruiter?
+                    <a href="index.html" style="color:var(--accent);text-decoration:none;font-weight:600;margin-left:4px;">Access Admin Portal â†’</a>
+                </div>
+            </main>
+        </section>
+    </div>
+
+    <!-- App Script -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Guard route
+            checkAuth();
+
+            const form = document.getElementById("user-login-form");
+            const card = document.getElementById("user-login-card");
+            
+            const emailInput = document.getElementById("email-input");
+            const passwordInput = document.getElementById("password-input");
+            
+            const emailError = document.getElementById("email-error");
+            const passwordError = document.getElementById("password-error");
+
+            const accountSelect = document.getElementById("preseeded-accounts");
+
+            const loginBtn = document.getElementById("candidate-login-btn");
+            const originalHTML = loginBtn.innerHTML;
+
+            // Pull latest users from Firebase with a 5-second timeout fallback
+            // so the button is NEVER blocked indefinitely on slow connections
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = `<i class="fas fa-sync fa-spin"></i> Loading...`;
+            
+            const enableBtn = () => {
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = originalHTML;
+            };
+
+            // Timeout: enable button after 5s regardless of Firebase status
+            const pullTimeout = setTimeout(enableBtn, 5000);
+
+            pullFromFirebase(["susmur_users"])
+                .then(() => { clearTimeout(pullTimeout); enableBtn(); })
+                .catch(() => { clearTimeout(pullTimeout); enableBtn(); });
+
+            // Quick Login autofill trigger
+            accountSelect.addEventListener("change", (e) => {
+                const [email, pwd] = e.target.value.split("|");
+                emailInput.value = email;
+                passwordInput.value = pwd;
+            });
+            
+            form.addEventListener("submit", (e) => {
+                e.preventDefault();
+                
+                // Reset states
+                let isValid = true;
+                emailInput.classList.remove("error");
+                passwordInput.classList.remove("error");
+                emailError.style.display = "none";
+                passwordError.style.display = "none";
+                card.classList.remove("shake");
+                
+                // Validate Email
+                const emailVal = emailInput.value.trim();
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailVal || !emailRegex.test(emailVal)) {
+                    emailInput.classList.add("error");
+                    emailError.textContent = emailVal ? "Please enter a valid email address." : "Email cannot be empty.";
+                    emailError.style.display = "block";
+                    isValid = false;
+                }
+                
+                // Validate Password
+                const passwordVal = passwordInput.value.trim();
+                if (!passwordVal || passwordVal.length < 6) {
+                    passwordInput.classList.add("error");
+                    passwordError.textContent = passwordVal ? "Password must be at least 6 characters long." : "Password cannot be empty.";
+                    passwordError.style.display = "block";
+                    isValid = false;
+                }
+                
+                if (!isValid) {
+                    void card.offsetWidth;
+                    card.classList.add("shake");
+                    showToast("Form validation failed. Please check inputs.", "danger");
+                    return;
+                }
+                
+                // Call JS User Login Account logic
+                loginUserAccount(emailVal, passwordVal);
+            });
+        });
+    </script>
+</body>
+</html>
+
+

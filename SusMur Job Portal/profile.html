@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Settings - SusMur Job Portal</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style System -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="app-wrapper">
+        <!-- Sidebar injected dynamically by js/app.js -->
+        
+        <main class="main-content">
+            <!-- Page Header -->
+            <header class="page-header">
+                <div class="page-title">
+                    <h2>Recruiter Profile</h2>
+                    <p>Customize your profile and account settings.</p>
+                </div>
+            </header>
+
+            <!-- Profile Content Area -->
+            <section class="profile-grid">
+                <!-- Left Pane: Summary card -->
+                <div class="profile-sidebar-card glass">
+                    <div class="profile-pic-container">
+                        <div class="profile-large-avatar" id="profile-summary-avatar">AK</div>
+                    </div>
+                    <h3 id="profile-summary-name">Arjun Kumar</h3>
+                    <p id="profile-summary-role">HR Lead & Recruiter</p>
+                    
+                    <div style="text-align: left; margin: 1.5rem 0; font-size: 0.85rem; border-top: 1px solid var(--border-card); padding-top: 1.5rem; display: flex; flex-direction: column; gap: 8px;">
+                        <div>
+                            <span style="color: var(--text-muted); font-weight: 500;">Email:</span> 
+                            <span id="profile-summary-email" style="float: right;">susmurhr@gmail.com</span>
+                        </div>
+                        <div>
+                            <span style="color: var(--text-muted); font-weight: 500;">Company:</span> 
+                            <span id="profile-summary-company" style="float: right;">SusMur</span>
+                        </div>
+                    </div>
+
+                    <div class="profile-stats-mini">
+                        <div class="profile-stat-mini-item">
+                            <span class="profile-stat-mini-val" id="profile-mini-total">0</span>
+                            <span class="profile-stat-mini-label">Jobs Posted</span>
+                        </div>
+                        <div class="profile-stat-mini-item">
+                            <span class="profile-stat-mini-val" id="profile-mini-active">0</span>
+                            <span class="profile-stat-mini-label">Active Roles</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Pane: Editable Details form -->
+                <div class="profile-content-card glass">
+                    <div class="section-header" style="margin-bottom: 2rem;">
+                        <h3>Edit Personal Profile</h3>
+                    </div>
+
+                    <form id="profile-form" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="profile-name-input">Full Name *</label>
+                                <input type="text" id="profile-name-input" class="form-control" placeholder="e.g. Arjun Kumar" required>
+                                <div class="error-message" id="err-prof-name">Full Name is required.</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="profile-role-input">Job Title / Role *</label>
+                                <input type="text" id="profile-role-input" class="form-control" placeholder="e.g. HR Manager" required>
+                                <div class="error-message" id="err-prof-role">Role title is required.</div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="profile-email-input">Email Address *</label>
+                                <input type="email" id="profile-email-input" class="form-control" placeholder="susmurhr@gmail.com" required>
+                                <div class="error-message" id="err-prof-email">Valid email is required.</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="profile-company-input">Company Name *</label>
+                                <input type="text" id="profile-company-input" class="form-control" placeholder="SusMur Technologies" required>
+                                <div class="error-message" id="err-prof-company">Company name is required.</div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="profile-avatar-input">Avatar Initials *</label>
+                                <input type="text" id="profile-avatar-input" class="form-control" placeholder="e.g. AK" maxlength="3" required>
+                                <div class="error-message" id="err-prof-avatar">Initials required (max 3 characters).</div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profile-bio-input">Professional Bio</label>
+                            <textarea id="profile-bio-input" class="form-control" rows="4" placeholder="Tell candidates or team members about your expertise..."></textarea>
+                        </div>
+
+                        <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 2rem; border-top: 1px solid var(--border-card); padding-top: 1.5rem;">
+                            <button type="button" class="btn btn-secondary" id="reset-profile-btn">Reset</button>
+                            <button type="submit" class="btn btn-accent">Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- App Script -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const form = document.getElementById("profile-form");
+            const resetBtn = document.getElementById("reset-profile-btn");
+
+            // Initial details loading
+            loadProfileDetails();
+            loadRecruiterMetrics();
+
+            window.addEventListener("dataSynced", () => {
+                loadProfileDetails();
+                loadRecruiterMetrics();
+            });
+
+            // Form Submit Edit
+            form.addEventListener("submit", (e) => {
+                e.preventDefault();
+
+                const nameVal = document.getElementById("profile-name-input").value.trim();
+                const roleVal = document.getElementById("profile-role-input").value.trim();
+                const emailVal = document.getElementById("profile-email-input").value.trim();
+                const companyVal = document.getElementById("profile-company-input").value.trim();
+                const avatarVal = document.getElementById("profile-avatar-input").value.trim();
+                const bioVal = document.getElementById("profile-bio-input").value.trim();
+
+                let isValid = true;
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                // Validate Name
+                if (!nameVal) {
+                    showError("profile-name-input", "err-prof-name");
+                    isValid = false;
+                } else {
+                    hideError("profile-name-input", "err-prof-name");
+                }
+
+                // Validate Role
+                if (!roleVal) {
+                    showError("profile-role-input", "err-prof-role");
+                    isValid = false;
+                } else {
+                    hideError("profile-role-input", "err-prof-role");
+                }
+
+                // Validate Email
+                if (!emailVal || !emailRegex.test(emailVal)) {
+                    showError("profile-email-input", "err-prof-email");
+                    isValid = false;
+                } else {
+                    hideError("profile-email-input", "err-prof-email");
+                }
+
+                // Validate Company
+                if (!companyVal) {
+                    showError("profile-company-input", "err-prof-company");
+                    isValid = false;
+                } else {
+                    hideError("profile-company-input", "err-prof-company");
+                }
+
+                // Validate Avatar Initials
+                if (!avatarVal || avatarVal.length > 3) {
+                    showError("profile-avatar-input", "err-prof-avatar");
+                    isValid = false;
+                } else {
+                    hideError("profile-avatar-input", "err-prof-avatar");
+                }
+
+                if (!isValid) {
+                    showToast("Form validation failed. Please check inputs.", "danger");
+                    return;
+                }
+
+                const profilePayload = {
+                    name: nameVal,
+                    role: roleVal,
+                    email: emailVal,
+                    company: companyVal,
+                    avatarText: avatarVal.toUpperCase(),
+                    bio: bioVal
+                };
+
+                // Save to localStorage & notify layouts
+                if (saveProfile(profilePayload)) {
+                    loadProfileDetails();
+                }
+            });
+
+            // Reset Form action
+            resetBtn.addEventListener("click", () => {
+                loadProfileDetails();
+                showToast("Form details reset.", "warning");
+            });
+        });
+
+        function loadProfileDetails() {
+            const profile = getProfile();
+            
+            // Populate Input fields
+            document.getElementById("profile-name-input").value = profile.name;
+            document.getElementById("profile-role-input").value = profile.role;
+            document.getElementById("profile-email-input").value = profile.email;
+            document.getElementById("profile-company-input").value = profile.company;
+            document.getElementById("profile-avatar-input").value = profile.avatarText || "AK";
+            document.getElementById("profile-bio-input").value = profile.bio || "";
+
+            // Populate Summary pane
+            document.getElementById("profile-summary-avatar").textContent = profile.avatarText || "AK";
+            document.getElementById("profile-summary-name").textContent = profile.name;
+            document.getElementById("profile-summary-role").textContent = profile.role;
+            document.getElementById("profile-summary-email").textContent = profile.email;
+            document.getElementById("profile-summary-company").textContent = profile.company;
+        }
+
+        function loadRecruiterMetrics() {
+            const stats = getSystemStats();
+            document.getElementById("profile-mini-total").textContent = stats.totalJobs;
+            document.getElementById("profile-mini-active").textContent = stats.activeJobs;
+        }
+
+        // Help rendering validations
+        function showError(inputId, errorId) {
+            document.getElementById(inputId).classList.add("error");
+            document.getElementById(errorId).style.display = "block";
+        }
+
+        function hideError(inputId, errorId) {
+            document.getElementById(inputId).classList.remove("error");
+            document.getElementById(errorId).style.display = "none";
+        }
+    </script>
+</body>
+</html>
+
+

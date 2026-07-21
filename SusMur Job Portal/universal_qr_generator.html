@@ -1,0 +1,110 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal QR Code Generator</title>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #f4f4f9;
+            margin: 0;
+            color: #333;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+        }
+        img {
+            margin-top: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+            background: #fff;
+            display: none; /* hidden initially */
+        }
+        input {
+            margin-top: 15px;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            width: 100%;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        button {
+            margin-top: 15px;
+            padding: 12px 15px;
+            background-color: #4a154b;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        button:hover {
+            background-color: #380f38;
+        }
+        .instructions {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Generate Universal QR</h2>
+        <p>Paste your public Netlify URL below to create your permanent QR Code.</p>
+        
+        <input type="url" id="public-url" placeholder="e.g. https://yoursite.netlify.app" required>
+        <button onclick="generateQR()">Create QR Code</button>
+
+        <div id="qr-container">
+            <img id="qrcode" alt="Your Universal QR Code">
+        </div>
+
+        <p class="instructions" id="qr-instructions" style="display: none;">
+            Right-click the image above and select <strong>"Save image as..."</strong> to download your QR code. Anyone can scan this from any network!
+        </p>
+    </div>
+
+    <script>
+        function generateQR() {
+            let url = document.getElementById('public-url').value.trim();
+            
+            if (!url) {
+                alert("Please enter a valid URL.");
+                return;
+            }
+
+            // Ensure the URL goes directly to the candidate portal login
+            if (!url.endsWith("user_login.html") && !url.endsWith("/")) {
+                url += "/user_login.html";
+            } else if (url.endsWith("/")) {
+                url += "user_login.html";
+            }
+
+            const qrImage = document.getElementById('qrcode');
+            // Using qrserver API to generate the code
+            qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(url)}`;
+            qrImage.style.display = "inline-block";
+            
+            document.getElementById('qr-instructions').style.display = "block";
+        }
+    </script>
+</body>
+</html>
+
+

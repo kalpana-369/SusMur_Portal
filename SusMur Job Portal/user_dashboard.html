@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Dashboard - SusMur Job Portal</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style System -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header class="user-navbar">
+        <a href="user_dashboard.html" class="user-nav-brand">
+            <img src="assets/logo.jpeg" alt="SusMur Logo" class="user-nav-logo">
+            <span>SusMur <span>Jobs</span></span>
+        </a>
+
+        <ul class="user-nav-links">
+            <li class="active" data-tab="search-tab"><a href="#search"><i class="fas fa-search"></i> Search Jobs</a></li>
+            <li data-tab="saved-tab"><a href="#saved"><i class="fas fa-bookmark"></i> Saved Jobs<span class="nav-tab-badge" id="saved-count-badge" style="display:none;">0</span></a></li>
+            <li data-tab="applied-tab"><a href="#applied"><i class="fas fa-paper-plane"></i> Applied Jobs</a></li>
+            <li data-tab="profile-tab"><a href="#profile"><i class="fas fa-user-circle"></i> My Profile</a></li>
+        </ul>
+
+        <div class="user-nav-actions">
+            <div class="user-nav-profile">
+                <div class="user-avatar" id="user-navbar-avatar" style="width: 34px; height: 34px; font-size: 0.85rem; border-color: var(--accent);">US</div>
+                <span class="user-nav-name" id="user-navbar-name">User Name</span>
+            </div>
+            <button class="btn btn-secondary" id="user-logout-btn" style="padding: 6px 14px; font-size: 0.85rem;">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </header>
+
+    <div style="position: relative; min-height: calc(100vh - 64px); overflow: hidden;">
+        <!-- Background Blobs -->
+        <div class="bg-blob blob1"></div>
+        <div class="bg-blob blob2"></div>
+
+        <!-- 1. SEARCH JOBS TAB -->
+        <main id="search-tab" class="tab-content active">
+            <!-- Hero Search Section -->
+            <section class="user-hero">
+                <h2>Find your dream job now</h2>
+                <p>Explore opportunities from SusMur and other top global technology brands</p>
+                
+                <div class="user-search-wrapper">
+                    <div class="user-search-bar">
+                        <div class="search-input-group">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="search-keywords" placeholder="Enter skills, designations, or companies...">
+                        </div>
+                        <div class="search-input-group">
+                            <i class="fas fa-graduation-cap"></i>
+                            <select id="search-experience">
+                                <option value="">Experience</option>
+                                <option value="0">0 Years (Fresher)</option>
+                                <option value="1">1 Year</option>
+                                <option value="2">2 Years</option>
+                                <option value="3">3 Years</option>
+                                <option value="4">4 Years</option>
+                                <option value="5">5+ Years</option>
+                            </select>
+                        </div>
+                        <div class="search-input-group">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <input type="text" id="search-location" placeholder="Enter location...">
+                        </div>
+                        <button class="btn-search" id="btn-search-jobs">Search</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Companies Grid -->
+            <section class="featured-companies-section">
+                <h3 class="featured-title"><i class="fas fa-building"></i> Featured Companies</h3>
+                <div class="featured-companies-grid" id="companies-filter-grid">
+                    <div class="company-card glass selected" data-company="all">
+                        <div class="company-logo-placeholder" style="background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);"><i class="fas fa-th-large"></i></div>
+                        <div class="company-name">All Companies</div>
+                        <div class="company-rating" id="count-all-jobs">0 jobs</div>
+                    </div>
+                    <div class="company-card glass" data-company="google">
+                        <div class="company-logo-placeholder">G</div>
+                        <div class="company-name">Google</div>
+                        <div class="company-rating">4.6 â˜… â€¢ Tech</div>
+                    </div>
+                    <div class="company-card glass" data-company="microsoft">
+                        <div class="company-logo-placeholder">M</div>
+                        <div class="company-name">Microsoft</div>
+                        <div class="company-rating">4.5 â˜… â€¢ Cloud</div>
+                    </div>
+                    <div class="company-card glass" data-company="amazon">
+                        <div class="company-logo-placeholder">A</div>
+                        <div class="company-name">Amazon</div>
+                        <div class="company-rating">4.4 â˜… â€¢ Retail</div>
+                    </div>
+                    <div class="company-card glass" data-company="tcs">
+                        <div class="company-logo-placeholder">T</div>
+                        <div class="company-name">TCS</div>
+                        <div class="company-rating">4.1 â˜… â€¢ IT Serv.</div>
+                    </div>
+                    <div class="company-card glass" data-company="infosys">
+                        <div class="company-logo-placeholder">I</div>
+                        <div class="company-name">Infosys</div>
+                        <div class="company-rating">4.0 â˜… â€¢ IT Serv.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Main Job Board Grid -->
+            <section class="user-board-layout">
+                <!-- Left Filter Panel -->
+                <aside class="user-filter-panel glass">
+                    <div class="filter-header-row">
+                        <h3>All Filters</h3>
+                        <button class="btn-clear-filters" id="btn-clear-filters">Clear All</button>
+                    </div>
+
+                    <!-- Work Mode Filter -->
+                    <div class="filter-section">
+                        <h4>Work Mode</h4>
+                        <div class="filter-options">
+                            <label class="filter-checkbox-label">
+                                <input type="checkbox" class="filter-checkbox" data-filter="mode" value="full-time">
+                                Full-time
+                            </label>
+                            <label class="filter-checkbox-label">
+                                <input type="checkbox" class="filter-checkbox" data-filter="mode" value="part-time">
+                                Part-time
+                            </label>
+                            <label class="filter-checkbox-label">
+                                <input type="checkbox" class="filter-checkbox" data-filter="mode" value="contract">
+                                Contract
+                            </label>
+                            <label class="filter-checkbox-label">
+                                <input type="checkbox" class="filter-checkbox" data-filter="mode" value="remote">
+                                Remote
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Location Filter -->
+                    <div class="filter-section">
+                        <h4>Location</h4>
+                        <div class="filter-options" id="filter-location-options">
+                            <label class="filter-checkbox-label">
+                                <input type="checkbox" class="filter-checkbox" data-filter="loc" value="bengaluru">
+                                Bengaluru
+                            </label>
+                            <label class="filter-checkbox-label">
+                                <input type="checkbox" class="filter-checkbox" data-filter="loc" value="hyderabad">
+                                Hyderabad
+                            </label>
+                            <label class="filter-checkbox-label">
+                                <input type="checkbox" class="filter-checkbox" data-filter="loc" value="remote">
+                                Remote Loc.
+                            </label>
+                            <label class="filter-checkbox-label">
+                                <input type="checkbox" class="filter-checkbox" data-filter="loc" value="chennai">
+                                Chennai
+                            </label>
+                            <label class="filter-checkbox-label">
+                                <input type="checkbox" class="filter-checkbox" data-filter="loc" value="pune">
+                                Pune
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Experience Level Filter -->
+                    <div class="filter-section">
+                        <h4>Experience Level</h4>
+                        <div class="filter-options">
+                            <label class="filter-checkbox-label">
+                                <input type="checkbox" class="filter-checkbox" data-filter="exp" value="fresher">
+                                Fresher (0 yrs)
+                            </label>
+                            <label class="filter-checkbox-label">
+                                <input type="checkbox" class="filter-checkbox" data-filter="exp" value="mid">
+                                Mid Level (1-3 yrs)
+                            </label>
+                            <label class="filter-checkbox-label">
+                                <input type="checkbox" class="filter-checkbox" data-filter="exp" value="senior">
+                                Senior (4+ yrs)
+                            </label>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Right Job Feed -->
+                <div class="user-job-feed" id="user-job-feed-list">
+                    <!-- Cards will be injected dynamically -->
+                </div>
+            </section>
+        </main>
+
+        <!-- 2. SAVED JOBS TAB -->
+        <main id="saved-tab" class="tab-content">
+            <div class="saved-jobs-section">
+                <div class="section-title-row">
+                    <h3><i class="fas fa-bookmark" style="color:var(--accent);margin-right:8px;"></i>Saved Jobs</h3>
+                    <p style="font-size:0.82rem;color:var(--text-muted);margin:0;">Jobs you bookmarked to review and apply later.</p>
+                </div>
+                <div id="saved-jobs-feed">
+                    <!-- rendered dynamically -->
+                </div>
+            </div>
+        </main>
+        <main id="applied-tab" class="tab-content">
+            <section class="section-card glass applied-jobs-table-card">
+                <div class="section-header">
+                    <h3>My Job Applications</h3>
+                    <p style="font-size: 0.8rem; color: var(--text-muted);">Real-time status updates sync directly with respective employer recruiters.</p>
+                </div>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Job Title</th>
+                                <th>Company</th>
+                                <th>Date Applied</th>
+                                <th>Status</th>
+                                <th style="text-align: right;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="applied-jobs-table-body">
+                            <!-- Injected dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <!-- 4. PROFILE TAB -->
+        <main id="profile-tab" class="tab-content">
+            <section class="user-profile-layout">
+                <!-- Profile Sidebar Card -->
+                <div class="profile-sidebar-card glass">
+                    <div class="profile-pic-container">
+                        <div class="profile-large-avatar" id="profile-user-avatar">US</div>
+                    </div>
+                    <h3 id="profile-user-name">User Name</h3>
+                    <p id="profile-user-email">user@naukri.com</p>
+                    
+                    <div style="text-align: left; margin: 1.5rem 0; font-size: 0.85rem; border-top: 1px solid var(--border-card); padding-top: 1.5rem; display: flex; flex-direction: column; gap: 8px;">
+                        <div>
+                            <span style="color: var(--text-muted); font-weight: 500;">Experience:</span> 
+                            <span id="profile-user-exp" style="float: right;">2 years</span>
+                        </div>
+                        <div style="display:flex; flex-direction:column; gap:6px;">
+                            <span style="color: var(--text-muted); font-weight: 500;">Resume Attached:</span>
+                            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                                <span id="profile-user-resume" style="color: var(--accent); font-size:0.82rem; font-weight:500; word-break:break-all;">resume.pdf</span>
+                                <button type="button" id="sidebar-view-pdf-btn"
+                                        style="display:none; background:transparent; border:1px solid var(--accent); color:var(--accent); padding:2px 9px; border-radius:6px; font-size:0.75rem; cursor:pointer; white-space:nowrap;">
+                                    <i class="fas fa-external-link-alt"></i> View PDF
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Edit Card -->
+                <div class="profile-content-card glass">
+                    <div class="section-header" style="margin-bottom: 2rem;">
+                        <h3>Edit Profile Details</h3>
+                    </div>
+
+                    <form id="user-profile-form" novalidate>
+                        <div class="form-group">
+                            <label for="prof-name-input">Full Name *</label>
+                            <input type="text" id="prof-name-input" class="form-control" placeholder="Rajesh Kumar" required>
+                            <div class="error-message" id="err-prof-name">Full Name is required.</div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="prof-exp-input">Experience (Years) *</label>
+                                <select id="prof-exp-input" class="form-control">
+                                    <option value="0">0 Years (Fresher)</option>
+                                    <option value="1">1 Year</option>
+                                    <option value="2">2 Years</option>
+                                    <option value="3">3 Years</option>
+                                    <option value="4">4 Years</option>
+                                    <option value="5">5+ Years</option>
+                                </select>
+                            </div>
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                                <label for="prof-resume-zone">Resume (PDF only, max 2MB)</label>
+
+                                <!-- Current resume indicator -->
+                                <div id="prof-resume-current" style="display:none; align-items:center; gap:10px; background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.25); border-radius:10px; padding:10px 14px; margin-bottom:10px; font-size:0.82rem;">
+                                    <i class="fas fa-file-pdf" style="color:var(--accent); font-size:1.1rem;"></i>
+                                    <span id="prof-resume-current-name" style="flex:1; font-weight:500; color:var(--text);">resume.pdf</span>
+                                    <button type="button" id="prof-view-current-pdf-btn" style="background:transparent; border:1px solid var(--accent); color:var(--accent); padding:3px 10px; border-radius:6px; font-size:0.78rem; cursor:pointer;">
+                                        <i class="fas fa-external-link-alt"></i> View
+                                    </button>
+                                </div>
+
+                                <!-- Upload zone -->
+                                <div id="prof-resume-zone"
+                                     style="border: 2px dashed rgba(245,158,11,0.35); border-radius:14px; padding:24px 16px; text-align:center; cursor:pointer; transition: all 0.3s ease; background: rgba(245,158,11,0.04); position:relative;"
+                                     onmouseover="this.style.borderColor='var(--accent)'; this.style.background='rgba(245,158,11,0.09)';"
+                                     onmouseout="this.style.borderColor='rgba(245,158,11,0.35)'; this.style.background='rgba(245,158,11,0.04)';">
+                                    <input type="file" id="prof-pdf-file-input" accept="application/pdf" style="display:none;">
+                                    <div id="prof-drop-ui">
+                                        <i class="fas fa-cloud-upload-alt" style="font-size:2rem; color:var(--accent); margin-bottom:8px; display:block;"></i>
+                                        <p style="margin:0 0 6px; font-size:0.9rem; font-weight:600; color:var(--text);">Drag &amp; drop your PDF here</p>
+                                        <p style="margin:0 0 12px; font-size:0.78rem; color:var(--text-muted);">or choose how to upload</p>
+                                        <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+                                            <button type="button" id="prof-browse-btn" style="background:var(--accent); color:#1a1200; border:none; border-radius:8px; padding:7px 16px; font-size:0.8rem; font-weight:700; cursor:pointer;">
+                                                <i class="fas fa-folder-open"></i> Browse System
+                                            </button>
+                                            <button type="button" id="prof-drive-btn" style="background:rgba(255,255,255,0.06); color:var(--text); border:1px solid var(--border-card); border-radius:8px; padding:7px 16px; font-size:0.8rem; font-weight:600; cursor:pointer;">
+                                                <i class="fab fa-google-drive" style="color:#4285F4;"></i> Google Drive
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Progress bar (hidden by default) -->
+                                    <div id="prof-upload-progress" style="display:none; margin-top:12px;">
+                                        <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:6px;">Reading fileâ€¦</div>
+                                        <div style="height:6px; background:rgba(255,255,255,0.08); border-radius:99px; overflow:hidden;">
+                                            <div id="prof-progress-fill" style="height:100%; width:0%; background:var(--accent); border-radius:99px; transition:width 0.4s ease;"></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- File selected indicator -->
+                                    <div id="prof-file-selected" style="display:none; margin-top:10px; padding:8px 12px; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.3); border-radius:8px; display:none; align-items:center; gap:8px; font-size:0.82rem;">
+                                        <i class="fas fa-check-circle" style="color:var(--success);"></i>
+                                        <span id="prof-file-name" style="flex:1; font-weight:500; color:var(--text); text-align:left;"></span>
+                                        <button type="button" id="prof-remove-file-btn" style="background:transparent; border:none; color:var(--danger); cursor:pointer; font-size:0.9rem;" title="Remove file">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="error-message" id="err-prof-resume" style="margin-top:6px;">Please upload a PDF resume.</div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prof-skills-input">Key Skills (Comma separated) *</label>
+                            <input type="text" id="prof-skills-input" class="form-control" placeholder="React, JavaScript, CSS3" required>
+                            <div class="error-message" id="err-prof-skills">Skills are required.</div>
+                        </div>
+
+                        <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 2rem; border-top: 1px solid var(--border-card); padding-top: 1.5rem;">
+                            <button type="submit" class="btn btn-accent">Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Job Details Modal -->
+    <div class="modal-overlay" id="job-detail-modal">
+        <div class="modal-container" style="max-width: 650px;">
+            <header class="modal-header">
+                <h3 id="detail-job-title">Job Title Details</h3>
+                <button class="modal-close" id="close-detail-modal-btn">&times;</button>
+            </header>
+            <div class="modal-body">
+                <div class="job-details-popup">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid var(--border-card); padding-bottom: 1rem;">
+                        <div>
+                            <span id="detail-job-company" style="font-weight: 700; font-size: 1.1rem; color: var(--accent);">Company Name</span>
+                            <div style="display: flex; gap: 10px; color: var(--text-muted); font-size: 0.8rem; margin-top: 6px;">
+                                <span id="detail-job-location"><i class="fas fa-map-marker-alt"></i> Location</span>
+                                <span id="detail-job-type"><i class="fas fa-clock"></i> Type</span>
+                                <span id="detail-job-experience"><i class="fas fa-graduation-cap"></i> Experience</span>
+                            </div>
+                        </div>
+                        <div id="detail-job-salary" style="font-weight: 700; color: var(--success); font-size: 1.1rem;">Salary</div>
+                    </div>
+
+                    <div class="job-details-section">
+                        <h4>Job Description</h4>
+                        <p id="detail-job-desc">Detailed job description goes here...</p>
+                    </div>
+
+                    <div class="job-details-section">
+                        <h4>Key Skills Required</h4>
+                        <div class="user-job-skills" id="detail-job-skills" style="margin-top: 6px;">
+                            <!-- skills pills -->
+                        </div>
+                    </div>
+
+                    <div class="job-details-section" style="font-size: 0.75rem; color: var(--text-muted);">
+                        <span>Posted on: <strong id="detail-job-posted">2026-07-10</strong></span>
+                    </div>
+                </div>
+            </div>
+            <footer class="modal-footer">
+                <button class="btn btn-secondary" id="close-detail-modal-btn-footer">Close</button>
+                <button class="btn btn-accent" id="apply-detail-modal-btn">Apply Now</button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- App Script -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        let currentSelectedCompany = "all";
+        let detailTargetJobId = null;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            // Guard routing
+            checkAuth();
+
+            // Navigation tabs
+            setupTabs();
+
+            // Populate user details on header & profile
+            loadUserDetails();
+
+            // Render Jobs Board
+            renderUserJobBoard();
+
+            // Setup filters
+            setupFilters();
+
+            // Setup Details Modal actions
+            setupDetailModal();
+
+            // Profile Edit Form Submit
+            setupProfileForm();
+
+            // Logout Action
+            document.getElementById("user-logout-btn").addEventListener("click", () => {
+                logoutUserAccount();
+            });
+
+            // Initialize saved badge on load
+            updateSavedBadge();
+
+            // Pull latest data from Firebase on page load (gets admin's status updates)
+            pullFromFirebase().then(() => {
+                renderUserJobBoard();
+                renderAppliedJobs();
+                updateSavedBadge();
+            });
+
+            // Poll Firebase every 15 seconds to pick up admin's shortlist/reject actions
+            setInterval(() => {
+                pullFromFirebase(["susmur_candidates", "susmur_applications"]).then(() => {
+                    const activeTabEl = document.querySelector(".user-nav-links li.active");
+                    if (activeTabEl && activeTabEl.getAttribute("data-tab") === "applied-tab") {
+                        renderAppliedJobs();
+                    }
+                });
+            }, 15000);
+        });
+
+        // 1. Tab Management
+        function setupTabs() {
+            const tabs = document.querySelectorAll(".user-nav-links li");
+            const contents = document.querySelectorAll(".tab-content");
+
+            tabs.forEach(tab => {
+                tab.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    
+                    tabs.forEach(t => t.classList.remove("active"));
+                    contents.forEach(c => c.classList.remove("active"));
+
+                    tab.classList.add("active");
+                    const activeContent = document.getElementById(tab.getAttribute("data-tab"));
+                    if (activeContent) {
+                        activeContent.classList.add("active");
+                    }
+
+                    // Refresh tab data if needed
+                    if (tab.getAttribute("data-tab") === "applied-tab") {
+                        // Pull fresh status from Firebase every time user opens Applied Jobs tab
+                        pullFromFirebase(["susmur_candidates", "susmur_applications"]).then(() => {
+                            renderAppliedJobs();
+                        });
+                        renderAppliedJobs(); // Also render immediately with cached data
+                    } else if (tab.getAttribute("data-tab") === "saved-tab") {
+                        renderSavedJobs();
+                    } else if (tab.getAttribute("data-tab") === "profile-tab") {
+                        loadUserDetails();
+                    }
+                });
+            });
+        }
+
+        // 2. Load User Profile details
+        function loadUserDetails() {
+            const sessionUser = JSON.parse(localStorage.getItem("susmur_user_session"));
+            if (!sessionUser) return;
+
+            // Always re-read fresh data from users DB
+            const users = getUsers();
+            const user = users.find(u => u.email.toLowerCase() === sessionUser.email.toLowerCase()) || sessionUser;
+
+            // Set navbar info
+            const initials = user.name.split(" ").map(w => w[0]).join("").toUpperCase().slice(0, 2);
+            document.getElementById("user-navbar-avatar").textContent = initials;
+            document.getElementById("user-navbar-name").textContent = user.name;
+
+            // Set profile tab details
+            const summaryAvatar = document.getElementById("profile-user-avatar");
+            const summaryName   = document.getElementById("profile-user-name");
+            const summaryEmail  = document.getElementById("profile-user-email");
+            const summaryExp    = document.getElementById("profile-user-exp");
+            const summaryResume = document.getElementById("profile-user-resume");
+            const sidebarViewBtn = document.getElementById("sidebar-view-pdf-btn");
+
+            if (summaryAvatar) summaryAvatar.textContent = initials;
+            if (summaryName)   summaryName.textContent = user.name;
+            if (summaryEmail)  summaryEmail.textContent = user.email;
+            if (summaryExp)    summaryExp.textContent = user.experience ? `${user.experience} year(s)` : 'â€”';
+            if (summaryResume) summaryResume.textContent = user.resume || 'No resume uploaded';
+
+            // Wire sidebar "View PDF" button
+            if (sidebarViewBtn) {
+                if (user.resumeData) {
+                    sidebarViewBtn.style.display = 'inline-flex';
+                    sidebarViewBtn.onclick = function() {
+                        try {
+                            const byteString = atob(user.resumeData.split(',')[1]);
+                            const ab = new ArrayBuffer(byteString.length);
+                            const ia = new Uint8Array(ab);
+                            for (let i = 0; i < byteString.length; i++) ia[i] = byteString.charCodeAt(i);
+                            const blob = new Blob([ab], { type: 'application/pdf' });
+                            const url = URL.createObjectURL(blob);
+                            window.open(url, '_blank');
+                            setTimeout(() => URL.revokeObjectURL(url), 30000);
+                        } catch(e) {
+                            window.open(user.resumeData, '_blank');
+                        }
+                    };
+                } else {
+                    sidebarViewBtn.style.display = 'none';
+                }
+            }
+
+            // Pre-fill profile edit inputs
+            const profNameInput   = document.getElementById("prof-name-input");
+            const profExpInput    = document.getElementById("prof-exp-input");
+            const profSkillsInput = document.getElementById("prof-skills-input");
+
+            if (profNameInput)   profNameInput.value   = user.name;
+            if (profExpInput)    profExpInput.value     = user.experience || '0';
+            if (profSkillsInput) profSkillsInput.value  = user.skills || '';
+        }
+
+        // 3. User Job Rendering & Search
+        function renderUserJobBoard() {
+            const jobs = getJobs();
+            const feed = document.getElementById("user-job-feed-list");
+            if (!feed) return;
+
+            // Update Total Jobs counter in 'All Companies'
+            const activeCount = jobs.filter(j => j.status === "Active").length;
+            document.getElementById("count-all-jobs").textContent = `${activeCount} jobs`;
+
+            // Filter logic
+            const searchQuery = document.getElementById("search-keywords").value.toLowerCase();
+            const expQuery = document.getElementById("search-experience").value;
+            const locQuery = document.getElementById("search-location").value.toLowerCase();
+
+            // Checkbox filters
+            const selectedModes = Array.from(document.querySelectorAll("input[data-filter='mode']:checked")).map(cb => cb.value.toLowerCase());
+            const selectedLocs = Array.from(document.querySelectorAll("input[data-filter='loc']:checked")).map(cb => cb.value.toLowerCase());
+            const selectedExps = Array.from(document.querySelectorAll("input[data-filter='exp']:checked")).map(cb => cb.value);
+
+            const filteredJobs = jobs.filter(job => {
+                // Must be active
+                if (job.status !== "Active") return false;
+
+                // Company filter (clicked card)
+                if (currentSelectedCompany !== "all") {
+                    if (!job.company.toLowerCase().includes(currentSelectedCompany)) return false;
+                }
+
+                // Keywords Search (match title, company, skills, or description)
+                const matchesSearch = !searchQuery || 
+                                      job.title.toLowerCase().includes(searchQuery) ||
+                                      job.company.toLowerCase().includes(searchQuery) ||
+                                      job.skills.toLowerCase().includes(searchQuery);
+
+                // Exact location search
+                const matchesLocQuery = !locQuery || job.location.toLowerCase().includes(locQuery);
+
+                // Experience dropdown search
+                let matchesExpQuery = true;
+                if (expQuery !== "") {
+                    matchesExpQuery = parseInt(job.experience) >= parseInt(expQuery);
+                }
+
+                // Checkbox: Work Mode
+                let matchesMode = true;
+                if (selectedModes.length > 0) {
+                    matchesMode = selectedModes.includes(job.type.toLowerCase());
+                }
+
+                // Checkbox: Location
+                let matchesLoc = true;
+                if (selectedLocs.length > 0) {
+                    matchesLoc = selectedLocs.some(loc => job.location.toLowerCase().includes(loc));
+                }
+
+                // Checkbox: Experience categories
+                let matchesExpCat = true;
+                if (selectedExps.length > 0) {
+                    const expVal = parseInt(job.experience);
+                    matchesExpCat = selectedExps.some(cat => {
+                        if (cat === "fresher") return expVal === 0;
+                        if (cat === "mid") return expVal >= 1 && expVal <= 3;
+                        if (cat === "senior") return expVal >= 4;
+                        return false;
+                    });
+                }
+
+                return matchesSearch && matchesLocQuery && matchesExpQuery && matchesMode && matchesLoc && matchesExpCat;
+            });
+
+            if (filteredJobs.length === 0) {
+                feed.innerHTML = `
+                    <div class="glass" style="text-align: center; color: var(--text-muted); padding: 4rem 0;">
+                        <i class="fas fa-briefcase" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                        <p>No job vacancies matched your criteria.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const userSession = JSON.parse(localStorage.getItem("susmur_user_session"));
+            const apps = getUserApplications();
+            const userApps = apps.filter(a => a.userEmail.toLowerCase() === userSession.email.toLowerCase());
+
+            const savedIds = getUserSavedJobIds();
+
+            feed.innerHTML = filteredJobs.map(job => {
+                const skillsArr = job.skills.split(",").map(s => s.trim()).filter(s => s);
+                const hasApplied = userApps.some(a => a.jobId === job.id);
+                const isSaved = savedIds.includes(job.id);
+                
+                const btnHTML = hasApplied 
+                    ? '<button class="btn btn-secondary" disabled style="background: rgba(16, 185, 129, 0.1); color: var(--success); border-color: rgba(16, 185, 129, 0.2);"><i class="fas fa-check"></i> Applied</button>'
+                    : `<button class="btn btn-accent" onclick="triggerApplyJob('${job.id}')">Apply Now</button>`;
+
+                return `
+                    <article class="user-job-card glass" id="job-card-${job.id}">
+                        <div>
+                            <div class="user-job-header">
+                                <div class="user-job-title-row">
+                                    <h3 onclick="viewJobDetails('${job.id}')">${job.title}</h3>
+                                    <div class="user-job-company-row">
+                                        <span>${job.company}</span>
+                                        ${job.company.toLowerCase().includes("susmur") ? '<span class="company-badge">Verified Partner</span>' : ''}
+                                    </div>
+                                </div>
+                                <div style="display:flex;align-items:center;gap:8px;">
+                                    <span class="badge ${job.type.toLowerCase() === 'remote' ? 'badge-success' : 'badge-warning'}">${job.type}</span>
+                                    <button class="save-job-btn ${isSaved ? 'saved' : ''}" 
+                                            id="save-btn-${job.id}"
+                                            title="${isSaved ? 'Remove from saved' : 'Save for later'}"
+                                            onclick="toggleSaveJobUI('${job.id}')">
+                                        <i class="${isSaved ? 'fas' : 'far'} fa-bookmark"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="user-job-meta">
+                                <span><i class="fas fa-graduation-cap"></i> ${job.experience} yrs exp</span>
+                                <span><i class="fas fa-wallet"></i> ${job.salary}</span>
+                                <span><i class="fas fa-map-marker-alt"></i> ${job.location}</span>
+                            </div>
+
+                            <p class="user-job-desc">${job.desc}</p>
+                        </div>
+
+                        <div class="user-job-skills-row">
+                            <div class="user-job-skills">
+                                ${skillsArr.map(sk => `<span class="skill-tag">${sk}</span>`).join("")}
+                            </div>
+                            <div class="user-job-card-actions">
+                                <button class="btn btn-secondary" onclick="viewJobDetails('${job.id}')">Details</button>
+                                ${btnHTML}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+
+            // Update saved count badge
+            updateSavedBadge();
+        }
+
+        // Global Apply wrapper
+        window.triggerApplyJob = function(jobId) {
+            if (applyForJob(jobId)) {
+                renderUserJobBoard();
+                // Refresh saved tab if open
+                const savedTab = document.getElementById('saved-tab');
+                if (savedTab && savedTab.classList.contains('active')) {
+                    renderSavedJobs();
+                }
+            }
+        };
+
+        // Global save toggle
+        window.toggleSaveJobUI = function(jobId) {
+            const nowSaved = toggleSaveJob(jobId);
+            const btn = document.getElementById(`save-btn-${jobId}`);
+            if (btn) {
+                const icon = btn.querySelector('i');
+                if (nowSaved) {
+                    btn.classList.add('saved');
+                    btn.title = 'Remove from saved';
+                    icon.className = 'fas fa-bookmark';
+                    showToast('Job saved for later!', 'success');
+                } else {
+                    btn.classList.remove('saved');
+                    btn.title = 'Save for later';
+                    icon.className = 'far fa-bookmark';
+                    showToast('Removed from saved jobs.', 'warning');
+                }
+            }
+            updateSavedBadge();
+            // Refresh saved tab if it is active
+            const savedTab = document.getElementById('saved-tab');
+            if (savedTab && savedTab.classList.contains('active')) {
+                renderSavedJobs();
+            }
+        };
+
+        function updateSavedBadge() {
+            const savedIds = getUserSavedJobIds();
+            const badge = document.getElementById('saved-count-badge');
+            if (!badge) return;
+            if (savedIds.length > 0) {
+                badge.textContent = savedIds.length;
+                badge.style.display = 'inline-flex';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        function renderSavedJobs() {
+            const feed = document.getElementById('saved-jobs-feed');
+            if (!feed) return;
+
+            const savedIds = getUserSavedJobIds();
+            if (savedIds.length === 0) {
+                feed.innerHTML = `
+                    <div class="saved-jobs-empty">
+                        <div class="empty-icon"><i class="fas fa-bookmark"></i></div>
+                        <h4>No Saved Jobs Yet</h4>
+                        <p>Tap the <strong style="color:var(--accent);">bookmark icon</strong> on any job card to save it here for later review.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const allJobs = getJobs();
+            const savedJobs = allJobs.filter(j => savedIds.includes(j.id));
+
+            const userSession = JSON.parse(localStorage.getItem('susmur_user_session'));
+            const apps = getUserApplications();
+            const userApps = apps.filter(a => a.userEmail.toLowerCase() === userSession.email.toLowerCase());
+
+            if (savedJobs.length === 0) {
+                feed.innerHTML = `
+                    <div class="saved-jobs-empty">
+                        <div class="empty-icon"><i class="fas fa-search"></i></div>
+                        <h4>Saved jobs no longer available</h4>
+                        <p>The jobs you saved may have been removed. Browse new openings.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            feed.innerHTML = savedJobs.map(job => {
+                const skillsArr = job.skills.split(',').map(s => s.trim()).filter(s => s);
+                const hasApplied = userApps.some(a => a.jobId === job.id);
+                const btnHTML = hasApplied
+                    ? '<button class="btn btn-secondary" disabled style="background:rgba(16,185,129,0.1);color:var(--success);border-color:rgba(16,185,129,0.2);"><i class="fas fa-check"></i> Applied</button>'
+                    : `<button class="btn btn-accent" onclick="triggerApplyFromSaved('${job.id}')">Apply Now</button>`;
+
+                return `
+                    <article class="user-job-card glass" style="margin-bottom:1rem;">
+                        <div>
+                            <div class="user-job-header">
+                                <div class="user-job-title-row">
+                                    <h3 onclick="viewJobDetails('${job.id}')">${job.title}</h3>
+                                    <div class="user-job-company-row">
+                                        <span>${job.company}</span>
+                                        ${job.company.toLowerCase().includes('susmur') ? '<span class="company-badge">Verified Partner</span>' : ''}
+                                    </div>
+                                </div>
+                                <div style="display:flex;align-items:center;gap:8px;">
+                                    <span class="badge ${job.type.toLowerCase() === 'remote' ? 'badge-success' : 'badge-warning'}">${job.type}</span>
+                                    <button class="save-job-btn saved" title="Remove from saved" onclick="toggleSaveJobUI('${job.id}'); renderSavedJobs();">
+                                        <i class="fas fa-bookmark"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="user-job-meta">
+                                <span><i class="fas fa-graduation-cap"></i> ${job.experience} yrs exp</span>
+                                <span><i class="fas fa-wallet"></i> ${job.salary}</span>
+                                <span><i class="fas fa-map-marker-alt"></i> ${job.location}</span>
+                            </div>
+                            <p class="user-job-desc">${job.desc}</p>
+                        </div>
+                        <div class="user-job-skills-row">
+                            <div class="user-job-skills">
+                                ${skillsArr.map(sk => `<span class="skill-tag">${sk}</span>`).join('')}
+                            </div>
+                            <div class="user-job-card-actions">
+                                <button class="btn btn-secondary" onclick="viewJobDetails('${job.id}')">Details</button>
+                                ${btnHTML}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // Apply directly from saved tab
+        window.triggerApplyFromSaved = function(jobId) {
+            if (applyForJob(jobId)) {
+                renderSavedJobs();
+                renderUserJobBoard();
+            }
+        };
+
+        // 4. Setup Filters (Search, Checkboxes, Companies)
+        function setupFilters() {
+            // Text Search click
+            document.getElementById("btn-search-jobs").addEventListener("click", renderUserJobBoard);
+            
+            // Search inputs pressing Enter
+            ["search-keywords", "search-location", "search-experience"].forEach(id => {
+                document.getElementById(id).addEventListener("keypress", (e) => {
+                    if (e.key === "Enter") {
+                        renderUserJobBoard();
+                    }
+                });
+            });
+
+            // Company card clicks
+            const companyCards = document.querySelectorAll("#companies-filter-grid .company-card");
+            companyCards.forEach(card => {
+                card.addEventListener("click", () => {
+                    companyCards.forEach(c => c.classList.remove("selected"));
+                    card.classList.add("selected");
+                    currentSelectedCompany = card.getAttribute("data-company");
+                    renderUserJobBoard();
+                });
+            });
+
+            // Filters Panel Checkboxes
+            const checkboxes = document.querySelectorAll(".user-filter-panel input[type='checkbox']");
+            checkboxes.forEach(cb => {
+                cb.addEventListener("change", renderUserJobBoard);
+            });
+
+            // Clear Filters Button
+            document.getElementById("btn-clear-filters").addEventListener("click", () => {
+                // Clear search inputs
+                document.getElementById("search-keywords").value = "";
+                document.getElementById("search-location").value = "";
+                document.getElementById("search-experience").value = "";
+
+                // Reset checkboxes
+                checkboxes.forEach(cb => {
+                    cb.checked = false;
+                });
+
+                // Reset company card
+                companyCards.forEach(c => c.classList.remove("selected"));
+                document.querySelector("[data-company='all']").classList.add("selected");
+                currentSelectedCompany = "all";
+
+                renderUserJobBoard();
+                showToast("All filters cleared.", "warning");
+            });
+        }
+
+        // 5. Job Details Modal Logic
+        function setupDetailModal() {
+            const modal = document.getElementById("job-detail-modal");
+            const closeBtns = document.querySelectorAll("#close-detail-modal-btn, #close-detail-modal-btn-footer");
+            const applyBtn = document.getElementById("apply-detail-modal-btn");
+
+            closeBtns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    modal.classList.remove("active");
+                    detailTargetJobId = null;
+                });
+            });
+
+            applyBtn.addEventListener("click", () => {
+                if (detailTargetJobId) {
+                    if (applyForJob(detailTargetJobId)) {
+                        modal.classList.remove("active");
+                        renderUserJobBoard();
+                    }
+                }
+            });
+        }
+
+        window.viewJobDetails = function(jobId) {
+            const jobs = getJobs();
+            const job = jobs.find(j => j.id === jobId);
+            if (!job) return;
+
+            detailTargetJobId = jobId;
+
+            document.getElementById("detail-job-title").textContent = job.title;
+            document.getElementById("detail-job-company").textContent = job.company;
+            document.getElementById("detail-job-location").innerHTML = `<i class="fas fa-map-marker-alt"></i> ${job.location}`;
+            document.getElementById("detail-job-type").innerHTML = `<i class="fas fa-clock"></i> ${job.type}`;
+            document.getElementById("detail-job-experience").innerHTML = `<i class="fas fa-graduation-cap"></i> ${job.experience} yrs exp`;
+            document.getElementById("detail-job-salary").textContent = job.salary;
+            document.getElementById("detail-job-desc").textContent = job.desc;
+            document.getElementById("detail-job-posted").textContent = job.postedAt || "Recently";
+
+            // Skills pills
+            const pillsList = document.getElementById("detail-job-skills");
+            const skillsArr = job.skills.split(",").map(s => s.trim()).filter(s => s);
+            pillsList.innerHTML = skillsArr.map(sk => `<span class="skill-tag">${sk}</span>`).join("");
+
+            // Setup Apply button state in modal
+            const userSession = JSON.parse(localStorage.getItem("susmur_user_session"));
+            const apps = getUserApplications();
+            const alreadyApplied = apps.some(a => a.userEmail.toLowerCase() === userSession.email.toLowerCase() && a.jobId === jobId);
+
+            const applyBtn = document.getElementById("apply-detail-modal-btn");
+            if (alreadyApplied) {
+                applyBtn.textContent = "Applied";
+                applyBtn.disabled = true;
+                applyBtn.className = "btn btn-secondary";
+                applyBtn.style.color = "var(--success)";
+            } else {
+                applyBtn.textContent = "Apply Now";
+                applyBtn.disabled = false;
+                applyBtn.className = "btn btn-accent";
+                applyBtn.style.color = "var(--primary-dark)";
+            }
+
+            document.getElementById("job-detail-modal").classList.add("active");
+        };
+
+        // 6. Applied Jobs List (Synchronized in real-time)
+        function renderAppliedJobs() {
+            const userSession = JSON.parse(localStorage.getItem("susmur_user_session"));
+            if (!userSession) return;
+
+            const apps = getUserApplications();
+            const userApps = apps.filter(a => a.userEmail.toLowerCase() === userSession.email.toLowerCase());
+            
+            const tbody = document.getElementById("applied-jobs-table-body");
+            if (!tbody) return;
+
+            if (userApps.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-muted); padding: 3rem;">You haven't applied to any jobs yet.</td></tr>`;
+                return;
+            }
+
+            // Get recruiters' candidates database for cross-reference status
+            const candidates = getCandidates();
+
+            tbody.innerHTML = userApps.map(app => {
+                // Primary: read status directly from the application record (updated by admin via updateCandidateStatus)
+                let currentStatus = app.status || "Applied";
+
+                // Secondary cross-reference: if candidate record has a newer status, use that
+                const matchCandidate = candidates.find(c =>
+                    c.id === app.candidateId ||
+                    (c.userEmail && app.userEmail && c.userEmail.toLowerCase() === app.userEmail.toLowerCase() && c.jobId === app.jobId)
+                );
+                if (matchCandidate && matchCandidate.status && matchCandidate.status !== "pending") {
+                    // Capitalise to match display (Shortlisted / Rejected)
+                    currentStatus = matchCandidate.status.charAt(0).toUpperCase() + matchCandidate.status.slice(1);
+                }
+
+                // Render Badge classes
+                let badgeClass = "badge-success"; // shortlisted
+                const lowerStatus = currentStatus.toLowerCase();
+                if (lowerStatus === "pending" || lowerStatus === "applied") badgeClass = "badge-warning";
+                if (lowerStatus === "rejected") badgeClass = "badge-danger";
+
+                return `
+                    <tr>
+                        <td style="font-weight: 500;">${app.jobTitle}</td>
+                        <td>
+                            <span style="color: var(--accent); font-weight: 500;">${app.company}</span>
+                        </td>
+                        <td>${app.date}</td>
+                        <td><span class="badge ${badgeClass}">${currentStatus}</span></td>
+                        <td style="text-align: right;">
+                            <button class="btn btn-secondary" onclick="viewJobDetails('${app.jobId}')" style="padding: 4px 10px; font-size: 0.75rem;">
+                                <i class="fas fa-eye"></i> View Job
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        // 7. Profile Edit Form logic
+        function setupProfileForm() {
+            const form = document.getElementById("user-profile-form");
+            if (!form) return;
+
+            // â”€â”€ PDF Upload state â”€â”€
+            let pendingResumeFile = null;  // filename string
+            let pendingResumeData = null;  // Base64 data URL
+
+            const zone          = document.getElementById('prof-resume-zone');
+            const fileInput     = document.getElementById('prof-pdf-file-input');
+            const browseBtn     = document.getElementById('prof-browse-btn');
+            const driveBtn      = document.getElementById('prof-drive-btn');
+            const dropUI        = document.getElementById('prof-drop-ui');
+            const progressWrap  = document.getElementById('prof-upload-progress');
+            const progressFill  = document.getElementById('prof-progress-fill');
+            const fileSelected  = document.getElementById('prof-file-selected');
+            const fileNameSpan  = document.getElementById('prof-file-name');
+            const removeBtn     = document.getElementById('prof-remove-file-btn');
+            const resumeError   = document.getElementById('err-prof-resume');
+
+            // Current existing resume display
+            const currentBar        = document.getElementById('prof-resume-current');
+            const currentNameSpan   = document.getElementById('prof-resume-current-name');
+            const viewCurrentPdfBtn = document.getElementById('prof-view-current-pdf-btn');
+
+            function loadCurrentResume() {
+                const user = JSON.parse(localStorage.getItem('susmur_user_session'));
+                if (!user) return;
+                // Always re-read fresh data from users DB
+                const users = getUsers();
+                const fresh = users.find(u => u.email.toLowerCase() === user.email.toLowerCase()) || user;
+                if (fresh.resume) {
+                    currentNameSpan.textContent = fresh.resume;
+                    currentBar.style.display = 'flex';
+                    if (fresh.resumeData) {
+                        viewCurrentPdfBtn.style.display = 'inline-block';
+                        viewCurrentPdfBtn.onclick = function() {
+                            try {
+                                const byteString = atob(fresh.resumeData.split(',')[1]);
+                                const ab = new ArrayBuffer(byteString.length);
+                                const ia = new Uint8Array(ab);
+                                for (let i = 0; i < byteString.length; i++) ia[i] = byteString.charCodeAt(i);
+                                const blob = new Blob([ab], { type: 'application/pdf' });
+                                const url = URL.createObjectURL(blob);
+                                window.open(url, '_blank');
+                                setTimeout(() => URL.revokeObjectURL(url), 30000);
+                            } catch(e) {
+                                window.open(fresh.resumeData, '_blank');
+                            }
+                        };
+                    } else {
+                        viewCurrentPdfBtn.style.display = 'none';
+                    }
+                } else {
+                    currentBar.style.display = 'none';
+                }
+            }
+
+            loadCurrentResume();
+
+            function handleFile(file) {
+                if (!file) return;
+                if (file.type !== 'application/pdf') {
+                    showToast('Only PDF files are accepted.', 'danger');
+                    return;
+                }
+                if (file.size > 2 * 1024 * 1024) {
+                    showToast('File is too large. Maximum size is 2 MB.', 'danger');
+                    return;
+                }
+
+                // Show progress
+                dropUI.style.display = 'none';
+                fileSelected.style.display = 'none';
+                progressWrap.style.display = 'block';
+                progressFill.style.width = '0%';
+
+                const reader = new FileReader();
+                reader.onprogress = function(e) {
+                    if (e.lengthComputable) {
+                        progressFill.style.width = Math.round((e.loaded / e.total) * 90) + '%';
+                    }
+                };
+                reader.onload = function(e) {
+                    progressFill.style.width = '100%';
+                    setTimeout(() => {
+                        pendingResumeData = e.target.result;
+                        pendingResumeFile = file.name;
+
+                        progressWrap.style.display = 'none';
+                        fileSelected.style.display = 'flex';
+                        fileNameSpan.textContent = file.name + ' (' + (file.size / 1024).toFixed(1) + ' KB)';
+                        resumeError.style.display = 'none';
+
+                        zone.style.borderColor = 'rgba(16,185,129,0.5)';
+                        zone.style.background = 'rgba(16,185,129,0.04)';
+                    }, 300);
+                };
+                reader.onerror = function() {
+                    showToast('Error reading file. Please try again.', 'danger');
+                    resetUploadZone();
+                };
+                reader.readAsDataURL(file);
+            }
+
+            function resetUploadZone() {
+                pendingResumeFile = null;
+                pendingResumeData = null;
+                fileInput.value = '';
+                dropUI.style.display = 'block';
+                fileSelected.style.display = 'none';
+                progressWrap.style.display = 'none';
+                progressFill.style.width = '0%';
+                zone.style.borderColor = 'rgba(245,158,11,0.35)';
+                zone.style.background = 'rgba(245,158,11,0.04)';
+            }
+
+            // Browse system
+            browseBtn.addEventListener('click', () => fileInput.click());
+            fileInput.addEventListener('change', () => { if (fileInput.files[0]) handleFile(fileInput.files[0]); });
+
+            // Google Drive picker (open picker in new tab as fallback)
+            driveBtn.addEventListener('click', () => {
+                showToast('Select your PDF from Google Drive, then download and upload it here.', 'warning');
+                window.open('https://drive.google.com', '_blank');
+            });
+
+            // Drag and drop
+            zone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                zone.style.borderColor = 'var(--accent)';
+                zone.style.background = 'rgba(245,158,11,0.12)';
+            });
+            zone.addEventListener('dragleave', () => {
+                if (!pendingResumeFile) {
+                    zone.style.borderColor = 'rgba(245,158,11,0.35)';
+                    zone.style.background = 'rgba(245,158,11,0.04)';
+                }
+            });
+            zone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                const f = e.dataTransfer.files[0];
+                if (f) handleFile(f);
+            });
+
+            // Remove uploaded file
+            removeBtn.addEventListener('click', () => resetUploadZone());
+
+            // â”€â”€ Form Submit â”€â”€
+            form.addEventListener("submit", (e) => {
+                e.preventDefault();
+
+                const nameInput   = document.getElementById("prof-name-input");
+                const expInput    = document.getElementById("prof-exp-input");
+                const skillsInput = document.getElementById("prof-skills-input");
+
+                const nameError   = document.getElementById("err-prof-name");
+                const skillsError = document.getElementById("err-prof-skills");
+
+                let isValid = true;
+                [nameInput, skillsInput].forEach(inp => inp.classList.remove("error"));
+                [nameError, skillsError, resumeError].forEach(err => err.style.display = "none");
+
+                if (!nameInput.value.trim()) {
+                    nameInput.classList.add("error");
+                    nameError.style.display = "block";
+                    isValid = false;
+                }
+                if (!skillsInput.value.trim()) {
+                    skillsInput.classList.add("error");
+                    skillsError.style.display = "block";
+                    isValid = false;
+                }
+
+                if (!isValid) {
+                    showToast("Please fix the validation errors.", "danger");
+                    return;
+                }
+
+                // Update session
+                const user = JSON.parse(localStorage.getItem("susmur_user_session"));
+                user.name       = nameInput.value.trim();
+                user.experience = expInput.value;
+                user.skills     = skillsInput.value.trim();
+
+                // Only overwrite resume if a new one was uploaded
+                if (pendingResumeFile && pendingResumeData) {
+                    user.resume     = pendingResumeFile;
+                    user.resumeData = pendingResumeData;
+                }
+
+                localStorage.setItem("susmur_user_session", JSON.stringify(user));
+
+                // Save back to susmur_users database
+                const users = getUsers();
+                const idx = users.findIndex(u => u.email.toLowerCase() === user.email.toLowerCase());
+                if (idx !== -1) {
+                    users[idx] = { ...users[idx], ...user };
+                    saveUsers(users);
+                }
+
+                // Reset upload zone and refresh current resume display
+                resetUploadZone();
+                loadCurrentResume();
+                loadUserDetails();
+                showToast("Profile updated successfully!", "success");
+            });
+        }
+    </script>
+</body>
+</html>
+
+

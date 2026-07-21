@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SusMur Job Portal</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style System -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="app-wrapper">
+        <!-- Sidebar and Mobile Headers are injected dynamically by js/app.js -->
+        
+        <main class="main-content">
+            <!-- Page Header -->
+            <header class="page-header">
+                <div class="page-title">
+                    <h2 id="greeting-title">Welcome back, Recruiter!</h2>
+                    <p>Here is an overview of SusMur's recruitment metrics.</p>
+                </div>
+                <div class="header-actions">
+                    <a href="jobs.html?openModal=true" class="btn btn-accent">
+                        <i class="fas fa-plus"></i> Post a Job
+                    </a>
+                    <a href="#candidates-section" class="btn btn-secondary">
+                        <i class="fas fa-users"></i> View Candidates
+                    </a>
+                </div>
+            </header>
+
+            <!-- Stats Grid -->
+            <section class="stats-grid">
+                <div class="stat-card total glass">
+                    <div class="stat-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="stat-details">
+                        <span class="stat-count" id="stat-total-jobs">0</span>
+                        <span class="stat-label">Total Jobs</span>
+                    </div>
+                </div>
+
+                <div class="stat-card active glass">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-details">
+                        <span class="stat-count" id="stat-active-jobs">0</span>
+                        <span class="stat-label">Active Roles</span>
+                    </div>
+                </div>
+
+                <div class="stat-card candidates glass">
+                    <div class="stat-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="stat-details">
+                        <span class="stat-count" id="stat-candidates">0</span>
+                        <span class="stat-label">Candidates</span>
+                    </div>
+                </div>
+
+                <div class="stat-card applications glass">
+                    <div class="stat-icon">
+                        <i class="fas fa-paper-plane"></i>
+                    </div>
+                    <div class="stat-details">
+                        <span class="stat-count" id="stat-applications">0</span>
+                        <span class="stat-label">Applications</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dashboard Columns -->
+            <div class="dashboard-grid">
+                <!-- Left Column: Chart & Candidates Table -->
+                <div class="left-column" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <!-- SVG Chart Card -->
+                    <section class="section-card glass">
+                        <div class="section-header">
+                            <h3>Application Volume Trends</h3>
+                            <span class="badge badge-success">Live Updates</span>
+                        </div>
+                        <div class="chart-container">
+                            <svg class="chart-svg" viewBox="0 0 500 220" id="trend-chart">
+                                <defs>
+                                    <linearGradient id="chart-gradient" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.4" />
+                                        <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.0" />
+                                    </linearGradient>
+                                </defs>
+                                <!-- Grid Lines -->
+                                <line x1="40" y1="30" x2="480" y2="30" class="chart-grid-line" />
+                                <line x1="40" y1="80" x2="480" y2="80" class="chart-grid-line" />
+                                <line x1="40" y1="130" x2="480" y2="130" class="chart-grid-line" />
+                                <line x1="40" y1="180" x2="480" y2="180" class="chart-grid-line" />
+                                
+                                <!-- Chart Line and Area will be rendered dynamically by JS -->
+                                <g id="chart-dynamic-elements"></g>
+                                
+                                <!-- X-Axis Labels -->
+                                <text x="40" y="205" fill="var(--text-muted)" font-size="10" text-anchor="middle">Mon</text>
+                                <text x="113" y="205" fill="var(--text-muted)" font-size="10" text-anchor="middle">Tue</text>
+                                <text x="186" y="205" fill="var(--text-muted)" font-size="10" text-anchor="middle">Wed</text>
+                                <text x="260" y="205" fill="var(--text-muted)" font-size="10" text-anchor="middle">Thu</text>
+                                <text x="333" y="205" fill="var(--text-muted)" font-size="10" text-anchor="middle">Fri</text>
+                                <text x="406" y="205" fill="var(--text-muted)" font-size="10" text-anchor="middle">Sat</text>
+                                <text x="480" y="205" fill="var(--text-muted)" font-size="10" text-anchor="middle">Sun</text>
+                            </svg>
+                        </div>
+                    </section>
+
+                    <!-- Candidate Table Section -->
+                    <section class="section-card glass" id="candidates-section">
+                        <div class="section-header">
+                            <h3>Candidate Processing Hub</h3>
+                            <p style="font-size: 0.8rem; color: var(--text-muted);">Manage candidate stages directly.</p>
+                        </div>
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Candidate Name</th>
+                                        <th>Role Applied</th>
+                                        <th>Application Date</th>
+                                        <th>Status</th>
+                                        <th>Resume</th>
+                                        <th style="text-align: right;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="candidate-table-body">
+                                    <!-- Dynamic rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Right Column: Recent Jobs -->
+                <div class="right-column">
+                    <section class="section-card glass" style="height: 100%;">
+                        <div class="section-header">
+                            <h3>Recent Job Postings</h3>
+                            <a href="jobs.html" style="font-size: 0.8rem; color: var(--accent); text-decoration: none; font-weight: 500;">
+                                View All <i class="fas fa-chevron-right" style="font-size: 0.7rem;"></i>
+                            </a>
+                        </div>
+                        <ul class="recent-list" id="recent-jobs-list">
+                            <!-- Dynamic items -->
+                        </ul>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Resume Review Modal -->
+    <div class="modal-overlay" id="resume-review-modal">
+        <div class="modal-container" style="max-width: 600px;">
+            <header class="modal-header" style="background: linear-gradient(135deg, rgba(74,21,75,0.3) 0%, rgba(30,20,42,0.8) 100%); border-bottom-color: rgba(212,175,55,0.15);">
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <i class="fas fa-file-pdf" style="color:var(--accent);font-size:1.1rem;"></i>
+                    <h3>Resume Review</h3>
+                </div>
+                <button class="modal-close" id="close-resume-modal-btn">&times;</button>
+            </header>
+            <div class="modal-body">
+                <!-- Candidate Header -->
+                <div class="candidate-modal-header">
+                    <div class="candidate-modal-avatar" id="resume-modal-avatar">AK</div>
+                    <div class="candidate-modal-info">
+                        <h4 id="resume-modal-name">Candidate Name</h4>
+                        <div class="role-badge">
+                            <i class="fas fa-briefcase"></i>
+                            <span id="resume-modal-role">Role Applied</span>
+                        </div>
+                    </div>
+                    <span class="badge badge-warning" id="resume-modal-status">pending</span>
+                </div>
+
+                <!-- Info Grid -->
+                <div class="resume-info-row">
+                    <div class="resume-info-item">
+                        <div class="label"><i class="fas fa-calendar" style="margin-right:4px;"></i>Applied On</div>
+                        <div class="value" id="resume-modal-date">â€”</div>
+                    </div>
+                    <div class="resume-info-item">
+                        <div class="label"><i class="fas fa-graduation-cap" style="margin-right:4px;"></i>Experience</div>
+                        <div class="value" id="resume-modal-exp">â€”</div>
+                    </div>
+                </div>
+
+                <!-- Resume Document Card -->
+                <div class="resume-modal-card">
+                    <div class="resume-doc-icon">
+                        <i class="fas fa-file-pdf" style="color:#f87171;"></i>
+                    </div>
+                    <div class="resume-doc-info" style="flex:1;">
+                        <div class="resume-filename" id="resume-modal-filename">resume.pdf</div>
+                        <div class="resume-meta">
+                            <span><i class="fas fa-envelope"></i> <span id="resume-modal-email">email</span></span>
+                            <span><i class="fas fa-check-circle" style="color:var(--success);"></i> Verified Applicant</span>
+                        </div>
+                    </div>
+                    <!-- PDF Action Buttons -->
+                    <div id="resume-pdf-actions" style="display:flex;flex-direction:column;gap:6px;flex-shrink:0;">
+                        <button id="open-pdf-btn"
+                            style="display:none;padding:7px 14px;border-radius:8px;border:1px solid rgba(212,175,55,0.4);background:rgba(212,175,55,0.1);color:var(--accent);font-size:0.8rem;font-weight:600;cursor:pointer;transition:all 0.2s;white-space:nowrap;"
+                            onmouseover="this.style.background='rgba(212,175,55,0.2)';this.style.transform='translateY(-1px)'"
+                            onmouseout="this.style.background='rgba(212,175,55,0.1)';this.style.transform='translateY(0)'">
+                            <i class="fas fa-external-link-alt" style="margin-right:5px;"></i>Open PDF
+                        </button>
+                        <button id="preview-pdf-btn"
+                            style="display:none;padding:7px 14px;border-radius:8px;border:1px solid rgba(99,102,241,0.4);background:rgba(99,102,241,0.08);color:#818cf8;font-size:0.8rem;font-weight:600;cursor:pointer;transition:all 0.2s;white-space:nowrap;"
+                            onmouseover="this.style.background='rgba(99,102,241,0.15)';this.style.transform='translateY(-1px)'"
+                            onmouseout="this.style.background='rgba(99,102,241,0.08)';this.style.transform='translateY(0)'">
+                            <i class="fas fa-eye" style="margin-right:5px;"></i>Preview
+                        </button>
+                        <div id="no-pdf-badge" style="display:none;padding:6px 10px;border-radius:8px;border:1px solid rgba(245,158,11,0.3);background:rgba(245,158,11,0.08);color:var(--warning);font-size:0.75rem;font-weight:600;text-align:center;">
+                            <i class="fas fa-exclamation-triangle" style="margin-right:4px;"></i>No PDF
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Embedded PDF Preview (hidden by default) -->
+                <div id="pdf-iframe-container" style="display:none;margin-top:1rem;border-radius:12px;overflow:hidden;border:1px solid var(--border-card);">
+                    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:rgba(255,255,255,0.03);border-bottom:1px solid var(--border-card);">
+                        <span style="font-size:0.8rem;font-weight:600;color:var(--text-muted);"><i class="fas fa-file-pdf" style="color:#f87171;margin-right:6px;"></i>Embedded Preview</span>
+                        <button id="close-iframe-btn" style="background:transparent;border:none;color:var(--text-muted);cursor:pointer;font-size:0.85rem;padding:2px 6px;border-radius:4px;" 
+                            onmouseover="this.style.color='var(--text-main)'"
+                            onmouseout="this.style.color='var(--text-muted)'">
+                            <i class="fas fa-times"></i> Hide
+                        </button>
+                    </div>
+                    <iframe id="resume-pdf-iframe" src="" style="width:100%;height:420px;border:none;display:block;background:#fff;"></iframe>
+                </div>
+
+                <!-- Skills -->
+                <div class="resume-skills-label" style="margin-top:1rem;">
+                    <i class="fas fa-code"></i> Key Skills
+                </div>
+                <div class="resume-skills-wrap" id="resume-modal-skills">
+                    <!-- pills injected dynamically -->
+                </div>
+            </div>
+            <footer class="modal-footer" style="background: rgba(20,13,28,0.5); gap:10px; justify-content:space-between; align-items:center;">
+                <button class="btn btn-secondary" id="close-resume-modal-footer" style="padding:10px 18px;">
+                    <i class="fas fa-times"></i> Close
+                </button>
+                <div style="display:flex;gap:10px;">
+                    <button class="btn-reject" id="resume-modal-reject-btn">
+                        <i class="fas fa-times-circle"></i> Reject
+                    </button>
+                    <button class="btn-shortlist" id="resume-modal-shortlist-btn">
+                        <i class="fas fa-check-circle"></i> Shortlist
+                    </button>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <!-- App Script -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const profile = getProfile();
+            document.getElementById("greeting-title").textContent = `Welcome back, ${profile.name.split(" ")[0]}!`;
+            
+            // Pull latest data from Firebase, then render
+            pullFromFirebase().then(() => renderDashboard());
+            
+            // Also render immediately with whatever localStorage has
+            renderDashboard();
+            
+            // Poll Firebase every 15 seconds to pick up new candidate applications from mobile
+            setInterval(() => {
+                pullFromFirebase(["susmur_candidates", "susmur_applications", "susmur_applications_count"])
+                    .then(() => renderDashboard());
+            }, 15000);
+            
+            // Re-render dashboard on profile edits
+            window.addEventListener("profileUpdated", () => {
+                const updatedProfile = getProfile();
+                document.getElementById("greeting-title").textContent = `Welcome back, ${updatedProfile.name.split(" ")[0]}!`;
+            });
+        });
+
+        function renderDashboard() {
+            // Load and update system stats
+            const stats = getSystemStats();
+            animateCounter("stat-total-jobs", stats.totalJobs);
+            animateCounter("stat-active-jobs", stats.activeJobs);
+            animateCounter("stat-candidates", stats.candidatesCount);
+            animateCounter("stat-applications", stats.applicationsCount);
+            
+            // Render Recent Jobs
+            renderRecentJobs();
+            
+            // Render Candidate Processing table
+            renderCandidatesTable();
+            
+            // Draw Dynamic Data Trend Chart
+            drawTrendChart(stats.applicationsCount);
+        }
+
+        // Beautiful Count Up Animation
+        function animateCounter(id, targetVal) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            
+            let current = 0;
+            const duration = 1000; // ms
+            const stepTime = Math.abs(Math.floor(duration / targetVal)) || 30;
+            
+            if (targetVal === 0) {
+                el.textContent = "0";
+                return;
+            }
+            
+            const timer = setInterval(() => {
+                current += 1;
+                el.textContent = current;
+                if (current >= targetVal) {
+                    el.textContent = targetVal;
+                    clearInterval(timer);
+                }
+            }, stepTime);
+        }
+
+        function renderRecentJobs() {
+            const jobs = getJobs().slice(0, 4); // Top 4 jobs
+            const list = document.getElementById("recent-jobs-list");
+            if (!list) return;
+            
+            if (jobs.length === 0) {
+                list.innerHTML = `<li class="recent-item" style="justify-content: center; color: var(--text-muted); font-size: 0.85rem; padding: 2rem 0;">No jobs found.</li>`;
+                return;
+            }
+            
+            list.innerHTML = jobs.map(job => {
+                const initials = job.company ? job.company.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase() : "SM";
+                return `
+                    <li class="recent-item">
+                        <div class="recent-img-placeholder">${initials}</div>
+                        <div class="recent-details">
+                            <span class="recent-title">${job.title}</span>
+                            <span class="recent-sub">${job.company} â€¢ ${job.location}</span>
+                        </div>
+                        <span class="recent-time" style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">
+                            <span>${job.type}</span>
+                            <small style="color: var(--accent); font-weight: 500;">${job.salary}</small>
+                        </span>
+                    </li>
+                `;
+            }).join("");
+        }
+
+        function renderCandidatesTable() {
+            const candidates = getCandidates();
+            const tbody = document.getElementById("candidate-table-body");
+            if (!tbody) return;
+            
+            if (candidates.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-muted); padding: 2rem;">No candidates applied.</td></tr>`;
+                return;
+            }
+            
+            tbody.innerHTML = candidates.map(c => {
+                let badgeClass = "badge-warning";
+                if (c.status === "shortlisted") badgeClass = "badge-success";
+                if (c.status === "rejected") badgeClass = "badge-danger";
+                
+                return `
+                    <tr>
+                        <td style="font-weight: 500;">${c.name}</td>
+                        <td>${c.role}</td>
+                        <td>${c.date}</td>
+                        <td><span class="badge ${badgeClass}">${c.status}</span></td>
+                        <td>
+                            <button class="btn-icon" title="View Resume" onclick="openResumeModal('${c.id}')" style="color:var(--accent);border-color:rgba(212,175,55,0.3);background:rgba(212,175,55,0.08);">
+                                <i class="fas fa-file-alt"></i>
+                            </button>
+                        </td>
+                        <td style="text-align: right; white-space: nowrap;">
+                            <button class="btn-icon" title="Shortlist Candidate" onclick="processCandidate('${c.id}', 'shortlisted')" style="color: var(--success); border-color: rgba(16, 185, 129, 0.2); background: rgba(16, 185, 129, 0.05); margin-right: 4px;">
+                                <i class="fas fa-check"></i>
+                            </button>
+                            <button class="btn-icon" title="Reject Candidate" onclick="processCandidate('${c.id}', 'rejected')" style="color: var(--danger); border-color: rgba(239, 68, 68, 0.2); background: rgba(239, 68, 68, 0.05); margin-right: 4px;">
+                                <i class="fas fa-times"></i>
+                            </button>
+                            <button class="btn-icon" title="Set to Pending" onclick="processCandidate('${c.id}', 'pending')" style="color: var(--warning); border-color: rgba(245, 158, 11, 0.2); background: rgba(245, 158, 11, 0.05);">
+                                <i class="fas fa-undo"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        // Global functions for clicks
+        window.processCandidate = function(id, status) {
+            // updateCandidateStatus writes to localStorage AND pushes to Firebase
+            // renderDashboard reads from localStorage — no Firebase callback can overwrite it
+            if (updateCandidateStatus(id, status)) {
+                renderDashboard();
+            }
+        };
+
+        // =============================================
+        // RESUME REVIEW MODAL
+        // =============================================
+        let activeResumeModalCandidateId = null;
+
+        window.openResumeModal = function(candidateId) {
+            const candidates = getCandidates();
+            const c = candidates.find(x => x.id === candidateId);
+            if (!c) return;
+
+            activeResumeModalCandidateId = candidateId;
+
+            // Avatar initials
+            const initials = c.name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+            document.getElementById('resume-modal-avatar').textContent = initials;
+            document.getElementById('resume-modal-name').textContent = c.name;
+            document.getElementById('resume-modal-role').textContent = c.role;
+            document.getElementById('resume-modal-date').textContent = c.date || 'â€”';
+
+            // Status badge
+            const statusBadge = document.getElementById('resume-modal-status');
+            statusBadge.textContent = c.status;
+            statusBadge.className = 'badge ' + (c.status === 'shortlisted' ? 'badge-success' : c.status === 'rejected' ? 'badge-danger' : 'badge-warning');
+
+            // â”€â”€ Resolve resume data â”€â”€
+            // Priority: candidate's OWN fields (set during apply) â†’ fallback to users DB lookup
+            const users = getUsers();
+            const matchedUser = users.find(u =>
+                u.email.toLowerCase() === (c.userEmail || '').toLowerCase()
+            ) || users.find(u =>
+                u.name.toLowerCase() === c.name.toLowerCase()
+            );
+
+            const resumeFile = c.resume || (matchedUser && matchedUser.resume) || 'No resume uploaded';
+            const resumeData = c.resumeData || (matchedUser && matchedUser.resumeData) || null;
+            const expVal     = c.experience || (matchedUser && matchedUser.experience) || null;
+            const skillsRaw  = c.skills || (matchedUser && matchedUser.skills) || '';
+            const email      = c.userEmail || (matchedUser && matchedUser.email) || 'â€”';
+
+            document.getElementById('resume-modal-filename').textContent = resumeFile;
+            document.getElementById('resume-modal-email').textContent = email;
+            document.getElementById('resume-modal-exp').textContent = expVal ? `${expVal} year(s)` : 'â€”';
+
+            // â”€â”€ Handle PDF open / preview buttons â”€â”€
+            const openBtn    = document.getElementById('open-pdf-btn');
+            const previewBtn = document.getElementById('preview-pdf-btn');
+            const noPdfBadge = document.getElementById('no-pdf-badge');
+            const iframeContainer = document.getElementById('pdf-iframe-container');
+            const pdfIframe = document.getElementById('resume-pdf-iframe');
+
+            // Reset iframe state
+            iframeContainer.style.display = 'none';
+            pdfIframe.src = '';
+
+            if (resumeData) {
+                // Real PDF uploaded â€” show action buttons
+                openBtn.style.display = 'block';
+                previewBtn.style.display = 'block';
+                noPdfBadge.style.display = 'none';
+
+                // Open in new tab
+                openBtn.onclick = function() {
+                    // Convert base64 data URL to Blob URL for clean browser tab
+                    try {
+                        const byteString = atob(resumeData.split(',')[1]);
+                        const ab = new ArrayBuffer(byteString.length);
+                        const ia = new Uint8Array(ab);
+                        for (let i = 0; i < byteString.length; i++) ia[i] = byteString.charCodeAt(i);
+                        const blob = new Blob([ab], { type: 'application/pdf' });
+                        const blobUrl = URL.createObjectURL(blob);
+                        window.open(blobUrl, '_blank');
+                        // Revoke after short delay to free memory
+                        setTimeout(() => URL.revokeObjectURL(blobUrl), 30000);
+                    } catch(err) {
+                        // Fallback: open data URL directly
+                        window.open(resumeData, '_blank');
+                    }
+                };
+
+                // Toggle embedded preview
+                previewBtn.onclick = function() {
+                    if (iframeContainer.style.display === 'none') {
+                        pdfIframe.src = resumeData;
+                        iframeContainer.style.display = 'block';
+                        previewBtn.innerHTML = '<i class="fas fa-eye-slash" style="margin-right:5px;"></i>Hide';
+                    } else {
+                        iframeContainer.style.display = 'none';
+                        pdfIframe.src = '';
+                        previewBtn.innerHTML = '<i class="fas fa-eye" style="margin-right:5px;"></i>Preview';
+                    }
+                };
+
+                // Hide iframe button
+                document.getElementById('close-iframe-btn').onclick = function() {
+                    iframeContainer.style.display = 'none';
+                    pdfIframe.src = '';
+                    previewBtn.innerHTML = '<i class="fas fa-eye" style="margin-right:5px;"></i>Preview';
+                };
+
+            } else {
+                // Legacy user without uploaded PDF
+                openBtn.style.display = 'none';
+                previewBtn.style.display = 'none';
+                noPdfBadge.style.display = 'block';
+            }
+
+            // Skills pills
+            const skillsWrap = document.getElementById('resume-modal-skills');
+            if (skillsRaw) {
+                const skillsArr = skillsRaw.split(',').map(s => s.trim()).filter(s => s);
+                skillsWrap.innerHTML = skillsArr.map(sk => `<span class="resume-skill-pill">${sk}</span>`).join('');
+            } else {
+                skillsWrap.innerHTML = '<span style="font-size:0.82rem;color:var(--text-muted);">No skills data available</span>';
+            }
+
+            // Disable action buttons if already decided
+            const shortlistBtn = document.getElementById('resume-modal-shortlist-btn');
+            const rejectBtn    = document.getElementById('resume-modal-reject-btn');
+            shortlistBtn.disabled = false;
+            rejectBtn.disabled    = false;
+            shortlistBtn.style.opacity = '1';
+            rejectBtn.style.opacity    = '1';
+            if (c.status === 'shortlisted') {
+                shortlistBtn.disabled = true;
+                shortlistBtn.style.opacity = '0.5';
+            }
+            if (c.status === 'rejected') {
+                rejectBtn.disabled = true;
+                rejectBtn.style.opacity = '0.5';
+            }
+
+            document.getElementById('resume-review-modal').classList.add('active');
+        };
+
+        // Close modal
+        ['close-resume-modal-btn', 'close-resume-modal-footer'].forEach(id => {
+            document.getElementById(id).addEventListener('click', () => {
+                document.getElementById('resume-review-modal').classList.remove('active');
+                activeResumeModalCandidateId = null;
+            });
+        });
+
+        // Click outside to close
+        document.getElementById('resume-review-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.remove('active');
+                activeResumeModalCandidateId = null;
+            }
+        });
+
+        // Shortlist from modal
+        document.getElementById('resume-modal-shortlist-btn').addEventListener('click', () => {
+            if (!activeResumeModalCandidateId) return;
+            if (updateCandidateStatus(activeResumeModalCandidateId, 'shortlisted')) {
+                document.getElementById('resume-review-modal').classList.remove('active');
+                activeResumeModalCandidateId = null;
+                renderDashboard();
+            }
+        });
+
+        // Reject from modal
+        document.getElementById('resume-modal-reject-btn').addEventListener('click', () => {
+            if (!activeResumeModalCandidateId) return;
+            if (updateCandidateStatus(activeResumeModalCandidateId, 'rejected')) {
+                document.getElementById('resume-review-modal').classList.remove('active');
+                activeResumeModalCandidateId = null;
+                renderDashboard();
+            }
+        });
+
+        // Draws custom SVG spline chart based on applications volume
+        function drawTrendChart(currentAppsCount) {
+            const chartGroup = document.getElementById("chart-dynamic-elements");
+            if (!chartGroup) return;
+            
+            // X coordinates: 40 (Mon), 113 (Tue), 186 (Wed), 260 (Thu), 333 (Fri), 406 (Sat), 480 (Sun)
+            // Y coordinates: mapped to values. Y ranges from 180 (value 0) to 30 (value 30).
+            // Let's create values that culminate around our current applications count
+            const baseVal = Math.floor(currentAppsCount / 4) || 5;
+            const pointsData = [
+                baseVal, 
+                baseVal + 3, 
+                baseVal - 2, 
+                baseVal + 7, 
+                baseVal + 4, 
+                baseVal + 11, 
+                currentAppsCount
+            ];
+            
+            const xCoords = [40, 113, 186, 260, 333, 406, 480];
+            const maxVal = Math.max(...pointsData, 10);
+            
+            // Map values to coordinates
+            const yCoords = pointsData.map(val => {
+                const pct = val / maxVal;
+                return 180 - (pct * 140); // bounds: 40 to 180
+            });
+            
+            // Generate Path D strings
+            let pathD = `M ${xCoords[0]} ${yCoords[0]}`;
+            let areaD = `M ${xCoords[0]} 180 L ${xCoords[0]} ${yCoords[0]}`;
+            
+            for (let i = 1; i < xCoords.length; i++) {
+                // simple linear path
+                pathD += ` L ${xCoords[i]} ${yCoords[i]}`;
+                areaD += ` L ${xCoords[i]} ${yCoords[i]}`;
+            }
+            areaD += ` L ${xCoords[xCoords.length - 1]} 180 Z`;
+            
+            // Generate Dots and Hover Tooltips
+            let dotsHTML = "";
+            for (let i = 0; i < xCoords.length; i++) {
+                dotsHTML += `
+                    <circle class="chart-point" cx="${xCoords[i]}" cy="${yCoords[i]}" r="5">
+                        <title>Applications: ${pointsData[i]}</title>
+                    </circle>
+                `;
+            }
+            
+            // Render inside group
+            chartGroup.innerHTML = `
+                <!-- Gradient Area -->
+                <path d="${areaD}" class="chart-area" />
+                <!-- Stroke Line -->
+                <path d="${pathD}" class="chart-line" stroke-dasharray="1000" stroke-dashoffset="1000" />
+                <!-- Circles -->
+                ${dotsHTML}
+            `;
+        }
+    </script>
+</body>
+</html>
+
+

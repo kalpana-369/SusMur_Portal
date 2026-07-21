@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SusMur Job Portal - Candidate Registration</title>
+    <meta name="description" content="Register as a candidate on SusMur Job Portal and start your career journey.">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <!-- Custom Style System -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* â”€â”€ Page Reset â”€â”€ */
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            background: #08050f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        /* â”€â”€ Animated Background â”€â”€ */
+        .reg-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .reg-bg-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.35;
+            animation: orbFloat 12s ease-in-out infinite alternate;
+        }
+        .reg-bg-orb.o1 {
+            width: 500px; height: 500px;
+            top: -120px; left: -100px;
+            background: radial-gradient(circle, #6a1b6b, #2d004d);
+            animation-duration: 14s;
+        }
+        .reg-bg-orb.o2 {
+            width: 400px; height: 400px;
+            bottom: -80px; right: -60px;
+            background: radial-gradient(circle, #0d3a5c, #081e3a);
+            animation-duration: 10s;
+            animation-delay: -3s;
+        }
+        .reg-bg-orb.o3 {
+            width: 250px; height: 250px;
+            top: 50%; left: 55%;
+            background: radial-gradient(circle, #b8860b 0%, transparent 70%);
+            opacity: 0.15;
+            animation-duration: 16s;
+            animation-delay: -7s;
+        }
+        @keyframes orbFloat {
+            from { transform: translate(0, 0) scale(1); }
+            to   { transform: translate(30px, 40px) scale(1.08); }
+        }
+
+        /* â”€â”€ Centered Wrapper â”€â”€ */
+        .reg-wrapper {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* â”€â”€ Card â”€â”€ */
+        .reg-card {
+            background: rgba(20, 13, 30, 0.85);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 24px;
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04);
+            padding: 2.5rem 2.5rem 2rem;
+            animation: cardIn 0.5s cubic-bezier(0.34, 1.2, 0.64, 1) both;
+        }
+        @keyframes cardIn {
+            from { opacity: 0; transform: translateY(30px) scale(0.97); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* â”€â”€ Card Header â”€â”€ */
+        .reg-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(212,175,55,0.12);
+        }
+        .reg-logo-wrap {
+            position: relative;
+            width: 56px;
+            height: 56px;
+            flex-shrink: 0;
+        }
+        .reg-logo-wrap img {
+            width: 100%;
+            height: 100%;
+            border-radius: 14px;
+            object-fit: cover;
+        }
+        .reg-logo-glow {
+            position: absolute;
+            inset: -4px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, rgba(212,175,55,0.5), rgba(74,21,75,0.5));
+            z-index: -1;
+            filter: blur(8px);
+        }
+        .reg-brand h2 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #f0e8d0;
+            margin: 0 0 2px;
+        }
+        .reg-brand span { color: #d4af37; }
+        .reg-brand p {
+            font-size: 0.8rem;
+            color: rgba(240,232,208,0.5);
+            margin: 0;
+        }
+
+        /* â”€â”€ Form Fields â”€â”€ */
+        .reg-form-grid {
+            display: grid;
+            gap: 1.1rem;
+        }
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .field-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: rgba(240,232,208,0.7);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+        .field-input {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            color: #f0e8d0;
+            font-size: 0.9rem;
+            padding: 11px 14px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            font-family: 'Inter', sans-serif;
+            width: 100%;
+        }
+        .field-input:focus {
+            border-color: rgba(212,175,55,0.5);
+            box-shadow: 0 0 0 3px rgba(212,175,55,0.12);
+        }
+        .field-input.error {
+            border-color: rgba(239,68,68,0.6);
+            box-shadow: 0 0 0 3px rgba(239,68,68,0.1);
+        }
+        .field-input option { background: #14091e; }
+
+        .field-error {
+            font-size: 0.75rem;
+            color: #f87171;
+            display: none;
+            align-items: center;
+            gap: 4px;
+        }
+        .field-error.show { display: flex; }
+
+        /* â”€â”€ PDF Upload Zone â”€â”€ */
+        .pdf-upload-zone {
+            border: 2px dashed rgba(212,175,55,0.3);
+            border-radius: 14px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            background: rgba(212,175,55,0.03);
+            position: relative;
+        }
+        .pdf-upload-zone:hover,
+        .pdf-upload-zone.drag-over {
+            border-color: rgba(212,175,55,0.7);
+            background: rgba(212,175,55,0.08);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212,175,55,0.12);
+        }
+        .pdf-upload-zone.has-file {
+            border-style: solid;
+            border-color: rgba(16,185,129,0.4);
+            background: rgba(16,185,129,0.05);
+        }
+        .pdf-upload-zone.error-zone {
+            border-color: rgba(239,68,68,0.5);
+            background: rgba(239,68,68,0.05);
+        }
+        .upload-icon {
+            font-size: 2.5rem;
+            color: rgba(212,175,55,0.5);
+            margin-bottom: 0.75rem;
+            transition: color 0.2s, transform 0.3s;
+        }
+        .pdf-upload-zone:hover .upload-icon {
+            color: #d4af37;
+            transform: translateY(-4px) scale(1.05);
+        }
+        .upload-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #f0e8d0;
+            margin-bottom: 4px;
+        }
+        .upload-sub {
+            font-size: 0.8rem;
+            color: rgba(240,232,208,0.45);
+            margin-bottom: 1rem;
+        }
+        .upload-browse-btn {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            color: #08050f;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 0.75rem;
+        }
+        .upload-browse-btn:hover {
+            filter: brightness(1.15);
+            transform: scale(1.03);
+        }
+        .upload-hint {
+            font-size: 0.72rem;
+            color: rgba(240,232,208,0.35);
+        }
+        #resume-file-input { display: none; }
+
+        /* â”€â”€ File Preview Bar â”€â”€ */
+        .pdf-preview-bar {
+            display: none;
+            align-items: center;
+            gap: 12px;
+            background: rgba(16,185,129,0.08);
+            border: 1px solid rgba(16,185,129,0.25);
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-top: 10px;
+        }
+        .pdf-preview-bar.show { display: flex; }
+        .pdf-preview-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #08050f;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        .pdf-preview-info { flex: 1; min-width: 0; }
+        .pdf-preview-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #f0e8d0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .pdf-preview-size {
+            font-size: 0.72rem;
+            color: rgba(16,185,129,0.8);
+        }
+        .pdf-remove-btn {
+            background: transparent;
+            border: none;
+            color: rgba(239,68,68,0.7);
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 6px;
+            transition: color 0.2s, background 0.2s;
+            flex-shrink: 0;
+        }
+        .pdf-remove-btn:hover {
+            color: #f87171;
+            background: rgba(239,68,68,0.1);
+        }
+
+        /* â”€â”€ Upload Progress Bar â”€â”€ */
+        .upload-progress-wrap {
+            display: none;
+            margin-top: 8px;
+        }
+        .upload-progress-wrap.show { display: block; }
+        .upload-progress-bar {
+            height: 3px;
+            border-radius: 99px;
+            background: rgba(255,255,255,0.08);
+            overflow: hidden;
+        }
+        .upload-progress-fill {
+            height: 100%;
+            border-radius: 99px;
+            background: linear-gradient(90deg, #d4af37, #f0c040);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        /* â”€â”€ Submit Button â”€â”€ */
+        .reg-submit-btn {
+            width: 100%;
+            height: 52px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            background: linear-gradient(135deg, #d4af37 0%, #b8860b 100%);
+            color: #08050f;
+            margin-top: 0.5rem;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        .reg-submit-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .reg-submit-btn:hover::before { opacity: 1; }
+        .reg-submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(212,175,55,0.35);
+        }
+        .reg-submit-btn:active { transform: translateY(0); }
+        .reg-submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .btn-spinner {
+            width: 18px; height: 18px;
+            border: 2px solid rgba(8,5,15,0.3);
+            border-top-color: #08050f;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            display: none;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* â”€â”€ Footer Link â”€â”€ */
+        .reg-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            font-size: 0.82rem;
+            color: rgba(240,232,208,0.45);
+        }
+        .reg-footer a {
+            color: #d4af37;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .reg-footer a:hover { text-decoration: underline; }
+
+        /* â”€â”€ Shake animation â”€â”€ */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%       { transform: translateX(-8px); }
+            40%       { transform: translateX(8px); }
+            60%       { transform: translateX(-5px); }
+            80%       { transform: translateX(5px); }
+        }
+        .shake { animation: shake 0.45s ease; }
+
+        /* â”€â”€ Responsive â”€â”€ */
+        @media (max-width: 560px) {
+            .reg-card { padding: 1.75rem 1.25rem 1.5rem; }
+            .form-row-2 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Animated background orbs -->
+    <div class="reg-bg">
+        <div class="reg-bg-orb o1"></div>
+        <div class="reg-bg-orb o2"></div>
+        <div class="reg-bg-orb o3"></div>
+    </div>
+
+    <div class="reg-wrapper">
+        <div class="reg-card" id="reg-card">
+
+            <!-- Header -->
+            <div class="reg-header">
+                <div class="reg-logo-wrap">
+                    <img src="assets/logo.jpeg" alt="SusMur Logo">
+                    <div class="reg-logo-glow"></div>
+                </div>
+                <div class="reg-brand">
+                    <h2>Sus<span>Mur</span> Jobs</h2>
+                    <p>Create your candidate profile to start applying</p>
+                </div>
+            </div>
+
+            <!-- Registration Form -->
+            <form id="user-register-form" novalidate>
+                <div class="reg-form-grid">
+
+                    <!-- Full Name -->
+                    <div class="field-group">
+                        <label class="field-label" for="name-input"><i class="fas fa-user" style="margin-right:5px;opacity:0.6;"></i>Full Name *</label>
+                        <input type="text" id="name-input" class="field-input" placeholder="e.g. Rajesh Kumar" autocomplete="name" required>
+                        <div id="name-error" class="field-error"><i class="fas fa-exclamation-circle"></i> Please enter your full name.</div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="field-group">
+                        <label class="field-label" for="email-input"><i class="fas fa-envelope" style="margin-right:5px;opacity:0.6;"></i>Email Address *</label>
+                        <input type="email" id="email-input" class="field-input" placeholder="e.g. rajesh@gmail.com" autocomplete="email" required>
+                        <div id="email-error" class="field-error"><i class="fas fa-exclamation-circle"></i> Please enter a valid email address.</div>
+                    </div>
+
+                    <!-- Password Row -->
+                    <div class="form-row-2">
+                        <div class="field-group">
+                            <label class="field-label" for="password-input"><i class="fas fa-lock" style="margin-right:5px;opacity:0.6;"></i>Password *</label>
+                            <input type="password" id="password-input" class="field-input" placeholder="Min 6 characters" autocomplete="new-password" required>
+                            <div id="password-error" class="field-error"><i class="fas fa-exclamation-circle"></i> At least 6 characters.</div>
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label" for="confirm-password-input"><i class="fas fa-lock" style="margin-right:5px;opacity:0.6;"></i>Confirm Password *</label>
+                            <input type="password" id="confirm-password-input" class="field-input" placeholder="Repeat password" autocomplete="new-password" required>
+                            <div id="confirm-password-error" class="field-error"><i class="fas fa-exclamation-circle"></i> Passwords do not match.</div>
+                        </div>
+                    </div>
+
+                    <!-- Experience & Skills Row -->
+                    <div class="form-row-2">
+                        <div class="field-group">
+                            <label class="field-label" for="experience-input"><i class="fas fa-graduation-cap" style="margin-right:5px;opacity:0.6;"></i>Work Experience *</label>
+                            <select id="experience-input" class="field-input" required>
+                                <option value="0">Fresher (0 years)</option>
+                                <option value="1">1 Year</option>
+                                <option value="2">2 Years</option>
+                                <option value="3">3 Years</option>
+                                <option value="4">4 Years</option>
+                                <option value="5">5+ Years</option>
+                            </select>
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label" for="skills-input"><i class="fas fa-code" style="margin-right:5px;opacity:0.6;"></i>Key Skills *</label>
+                            <input type="text" id="skills-input" class="field-input" placeholder="React, Node.js, CSS" required>
+                            <div id="skills-error" class="field-error"><i class="fas fa-exclamation-circle"></i> Enter at least one skill.</div>
+                        </div>
+                    </div>
+
+                    <!-- PDF Resume Upload -->
+                    <div class="field-group">
+                        <label class="field-label"><i class="fas fa-file-pdf" style="margin-right:5px;opacity:0.6;color:#f87171;"></i>Resume / CV â€” PDF only *</label>
+
+                        <div class="pdf-upload-zone" id="pdf-upload-zone">
+                            <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                            <div class="upload-title">Drag &amp; Drop your PDF here</div>
+                            <div class="upload-sub">or click to browse from your device / Google Drive</div>
+                            <label class="upload-browse-btn" for="resume-file-input">
+                                <i class="fas fa-folder-open" style="margin-right:6px;"></i>Browse File
+                            </label>
+                            <input type="file" id="resume-file-input" accept=".pdf,application/pdf">
+                            <div class="upload-hint"><i class="fas fa-info-circle" style="margin-right:4px;"></i>PDF format only &bull; Maximum size: <strong>2 MB</strong></div>
+                        </div>
+
+                        <!-- Progress bar during reading -->
+                        <div class="upload-progress-wrap" id="upload-progress-wrap">
+                            <div class="upload-progress-bar">
+                                <div class="upload-progress-fill" id="upload-progress-fill"></div>
+                            </div>
+                        </div>
+
+                        <!-- File preview bar -->
+                        <div class="pdf-preview-bar" id="pdf-preview-bar">
+                            <div class="pdf-preview-icon"><i class="fas fa-file-pdf"></i></div>
+                            <div class="pdf-preview-info">
+                                <div class="pdf-preview-name" id="pdf-preview-name">resume.pdf</div>
+                                <div class="pdf-preview-size" id="pdf-preview-size">0 KB</div>
+                            </div>
+                            <button type="button" class="pdf-remove-btn" id="pdf-remove-btn" title="Remove file">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </div>
+
+                        <div id="resume-error" class="field-error"><i class="fas fa-exclamation-circle"></i> Please upload your resume in PDF format (max 2 MB).</div>
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit" class="reg-submit-btn" id="reg-submit-btn">
+                        <span class="btn-spinner" id="btn-spinner"></span>
+                        <i class="fas fa-user-plus" id="btn-icon"></i>
+                        <span id="btn-label">Create My Profile</span>
+                    </button>
+
+                </div>
+            </form>
+
+            <div class="reg-footer">
+                Already have an account? <a href="user_login.html">Log In here</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <!-- App Script -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        //  State
+        // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        let uploadedResumeBase64 = null;
+        let uploadedResumeName   = null;
+        let uploadedResumeSize   = 0;
+
+        const MAX_FILE_SIZE_BYTES = 2 * 1024 * 1024; // 2 MB
+
+        // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        //  DOM refs
+        // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        const fileInput       = document.getElementById('resume-file-input');
+        const uploadZone      = document.getElementById('pdf-upload-zone');
+        const previewBar      = document.getElementById('pdf-preview-bar');
+        const previewName     = document.getElementById('pdf-preview-name');
+        const previewSize     = document.getElementById('pdf-preview-size');
+        const removeBtn       = document.getElementById('pdf-remove-btn');
+        const progressWrap    = document.getElementById('upload-progress-wrap');
+        const progressFill    = document.getElementById('upload-progress-fill');
+        const resumeError     = document.getElementById('resume-error');
+        const regCard         = document.getElementById('reg-card');
+
+        // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        //  Drag & Drop
+        // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        uploadZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadZone.classList.add('drag-over');
+        });
+        uploadZone.addEventListener('dragleave', () => {
+            uploadZone.classList.remove('drag-over');
+        });
+        uploadZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadZone.classList.remove('drag-over');
+            const file = e.dataTransfer.files[0];
+            if (file) processFile(file);
+        });
+
+        // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        //  File Input change
+        // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files[0]) processFile(fileInput.files[0]);
+        });
+
+        // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        //  Remove file
+        // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        removeBtn.addEventListener('click', () => {
+            clearFile();
+        });
+
+        function clearFile() {
+            uploadedResumeBase64 = null;
+            uploadedResumeName   = null;
+            uploadedResumeSize   = 0;
+            fileInput.value      = '';
+            previewBar.classList.remove('show');
+            uploadZone.classList.remove('has-file', 'error-zone');
+            progressWrap.classList.remove('show');
+            progressFill.style.width = '0%';
+            resumeError.classList.remove('show');
+        }
+
+        // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        //  Process selected file
+        // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        function processFile(file) {
+            // Reset error state
+            resumeError.classList.remove('show');
+            uploadZone.classList.remove('error-zone');
+
+            // Validate type
+            if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+                showUploadError('Only PDF files are allowed. Please select a .pdf file.');
+                return;
+            }
+
+            // Validate size
+            if (file.size > MAX_FILE_SIZE_BYTES) {
+                const sizeMB = (file.size / 1024 / 1024).toFixed(1);
+                showUploadError(`File is ${sizeMB} MB. Maximum allowed size is 2 MB.`);
+                return;
+            }
+
+            // Show progress
+            progressWrap.classList.add('show');
+            progressFill.style.width = '0%';
+
+            const reader = new FileReader();
+
+            reader.onprogress = (evt) => {
+                if (evt.lengthComputable) {
+                    const pct = Math.round((evt.loaded / evt.total) * 90);
+                    progressFill.style.width = pct + '%';
+                }
+            };
+
+            reader.onload = (evt) => {
+                progressFill.style.width = '100%';
+
+                setTimeout(() => {
+                    uploadedResumeBase64 = evt.target.result; // full data URL
+                    uploadedResumeName   = file.name;
+                    uploadedResumeSize   = file.size;
+
+                    // Update UI
+                    const kb = (file.size / 1024).toFixed(0);
+                    const mb = (file.size / 1024 / 1024).toFixed(2);
+                    previewName.textContent = file.name;
+                    previewSize.textContent = file.size >= 1024 * 100
+                        ? `${mb} MB â€” Ready to upload âœ“`
+                        : `${kb} KB â€” Ready to upload âœ“`;
+
+                    previewBar.classList.add('show');
+                    uploadZone.classList.add('has-file');
+                    progressWrap.classList.remove('show');
+
+                    showToast('PDF uploaded successfully!', 'success');
+                }, 300);
+            };
+
+            reader.onerror = () => {
+                showUploadError('Failed to read the file. Please try again.');
+            };
+
+            reader.readAsDataURL(file);
+        }
+
+        function showUploadError(msg) {
+            uploadZone.classList.add('error-zone');
+            resumeError.querySelector('span') && (resumeError.querySelector('span').textContent = ' ' + msg);
+            resumeError.innerHTML = `<i class="fas fa-exclamation-circle"></i> ${msg}`;
+            resumeError.classList.add('show');
+            clearFile();
+        }
+
+        // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        //  Registration on page load
+        // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+
+            const form                  = document.getElementById('user-register-form');
+            const nameInput             = document.getElementById('name-input');
+            const emailInput            = document.getElementById('email-input');
+            const passwordInput         = document.getElementById('password-input');
+            const confirmPasswordInput  = document.getElementById('confirm-password-input');
+            const experienceInput       = document.getElementById('experience-input');
+            const skillsInput           = document.getElementById('skills-input');
+            const submitBtn             = document.getElementById('reg-submit-btn');
+            const btnSpinner            = document.getElementById('btn-spinner');
+            const btnIcon               = document.getElementById('btn-icon');
+            const btnLabel              = document.getElementById('btn-label');
+
+            const nameError             = document.getElementById('name-error');
+            const emailError            = document.getElementById('email-error');
+            const passwordError         = document.getElementById('password-error');
+            const confirmPasswordError  = document.getElementById('confirm-password-error');
+            const skillsError           = document.getElementById('skills-error');
+
+            // Pull latest users from Firebase with a 5-second timeout fallback
+            submitBtn.disabled = true;
+            btnIcon.style.display = 'none';
+            btnSpinner.style.display = 'block';
+            btnLabel.textContent = 'Loading...';
+            
+            const enableRegBtn = () => {
+                submitBtn.disabled = false;
+                btnIcon.style.display = 'block';
+                btnSpinner.style.display = 'none';
+                btnLabel.textContent = 'Create My Profile';
+            };
+
+            // Timeout: enable button after 5s regardless of Firebase status
+            const regPullTimeout = setTimeout(enableRegBtn, 5000);
+
+            pullFromFirebase(["susmur_users"])
+                .then(() => { clearTimeout(regPullTimeout); enableRegBtn(); })
+                .catch(() => { clearTimeout(regPullTimeout); enableRegBtn(); });
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                // â”€â”€ Reset â”€â”€
+                let isValid = true;
+                [nameInput, emailInput, passwordInput, confirmPasswordInput, skillsInput].forEach(i => {
+                    i.classList.remove('error');
+                });
+                [nameError, emailError, passwordError, confirmPasswordError, skillsError, resumeError].forEach(err => {
+                    err.classList.remove('show');
+                });
+                regCard.classList.remove('shake');
+
+                // â”€â”€ Validate Name â”€â”€
+                const nameVal = nameInput.value.trim();
+                if (!nameVal) {
+                    nameInput.classList.add('error');
+                    nameError.classList.add('show');
+                    isValid = false;
+                }
+
+                // â”€â”€ Validate Email â”€â”€
+                const emailVal = emailInput.value.trim();
+                const emailRx = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailVal || !emailRx.test(emailVal)) {
+                    emailInput.classList.add('error');
+                    emailError.classList.add('show');
+                    isValid = false;
+                }
+
+                // â”€â”€ Validate Password â”€â”€
+                const passVal = passwordInput.value.trim();
+                if (!passVal || passVal.length < 6) {
+                    passwordInput.classList.add('error');
+                    passwordError.classList.add('show');
+                    isValid = false;
+                }
+
+                // â”€â”€ Validate Confirm Password â”€â”€
+                const confirmVal = confirmPasswordInput.value.trim();
+                if (confirmVal !== passVal) {
+                    confirmPasswordInput.classList.add('error');
+                    confirmPasswordError.classList.add('show');
+                    isValid = false;
+                }
+
+                // â”€â”€ Validate Skills â”€â”€
+                const skillsVal = skillsInput.value.trim();
+                if (!skillsVal) {
+                    skillsInput.classList.add('error');
+                    skillsError.classList.add('show');
+                    isValid = false;
+                }
+
+                // â”€â”€ Validate Resume PDF â”€â”€
+                if (!uploadedResumeBase64) {
+                    uploadZone.classList.add('error-zone');
+                    resumeError.innerHTML = '<i class="fas fa-exclamation-circle"></i> Please upload your resume in PDF format (max 2 MB).';
+                    resumeError.classList.add('show');
+                    isValid = false;
+                }
+
+                if (!isValid) {
+                    void regCard.offsetWidth;
+                    regCard.classList.add('shake');
+                    showToast('Please fix the highlighted fields.', 'danger');
+                    return;
+                }
+
+                // â”€â”€ Submit â”€â”€
+                submitBtn.disabled = true;
+                btnIcon.style.display = 'none';
+                btnSpinner.style.display = 'block';
+                btnLabel.textContent = 'Creating Profileâ€¦';
+
+                setTimeout(() => {
+                    const registered = registerUser(
+                        nameVal,
+                        emailVal,
+                        passVal,
+                        experienceInput.value,
+                        skillsVal,
+                        uploadedResumeName,
+                        uploadedResumeBase64
+                    );
+
+                    if (registered) {
+                        btnLabel.textContent = 'Profile Created!';
+                        btnIcon.className = 'fas fa-check';
+                        btnIcon.style.display = 'block';
+                        btnSpinner.style.display = 'none';
+                        setTimeout(() => {
+                            window.location.href = 'user_login.html';
+                        }, 1200);
+                    } else {
+                        // Email already exists
+                        submitBtn.disabled = false;
+                        btnSpinner.style.display = 'none';
+                        btnIcon.style.display = 'block';
+                        btnLabel.textContent = 'Create My Profile';
+                    }
+                }, 600);
+            });
+        });
+    </script>
+</body>
+</html>
+
+
